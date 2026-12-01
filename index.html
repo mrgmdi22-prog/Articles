@@ -301,6 +301,8 @@ button{font:inherit;color:inherit}
 .agree{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:17px;font-weight:600;line-height:1.7;padding:10px 12px;border-radius:14px;background:var(--paper)}
 .agree input{width:24px;height:24px;margin-top:3px;accent-color:var(--teal);flex:none}
 .agree-hint{font-size:15px;color:var(--sand);margin:0 0 8px;text-align:center}
+.opt-l{font-weight:500;color:var(--soft);font-size:16px}
+.hint-s{font-size:15px;color:var(--soft);margin-top:6px}
 </style>
 </head>
 <body>
@@ -405,9 +407,14 @@ button{font:inherit;color:inherit}
     <h2 class="q">لمسات أخيرة</h2>
     <p class="hint">حتى أعرف كيف أناديك، وكيف تحب أن يكون النص.</p>
     <div class="field">
-      <label for="name">اسمك</label>
+      <label for="name">اسمك كما تحب أن أخاطبك</label>
       <input id="name" type="text" autocomplete="given-name" placeholder="الاسم الذي أناديك به">
       <div class="err hidden" id="nameErr">اكتب اسمك من فضلك، ولو الاسم الأول.</div>
+    </div>
+    <div class="field">
+      <label for="sign">الاسم الذي يُوقَّع به المقال <span class="opt-l">(اختياري)</span></label>
+      <input id="sign" type="text" placeholder="اسمك الكامل، أو كنيتك، أو اسم مستعار">
+      <div class="hint-s">إن تركته فارغاً، نتفق عليه لاحقاً.</div>
     </div>
     <div class="field">
       <span class="lbl">باسم من يكون النص؟</span>
@@ -731,6 +738,7 @@ function esc(t){ return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&l
 function details(){
   let t = 'السلام عليكم أستاذ أحمد،\nطلب جديد من صفحة «قل ما في نفسك»:\n'
         + '• الاسم: ' + $('name').value.trim() + '\n'
+        + ($('sign').value.trim() ? '• التوقيع على المقال: ' + $('sign').value.trim() + '\n' : '')
         + '• المناسبة: ' + (state.occasion || 'لم تُحدَّد') + '\n'
         + '• المطلوب: ' + (state.kind || 'لم يُحدَّد') + '\n'
         + '• النشر: ' + state.pub;
@@ -745,6 +753,7 @@ function buildSend(){
     ['المناسبة', state.occasion || 'لم تُحدَّد', 1],
     ['المطلوب', state.kind || 'لم يُحدَّد', 2],
     ['الاسم', $('name').value.trim(), 4],
+    ...($('sign').value.trim() ? [['التوقيع', $('sign').value.trim(), 4]] : []),
     ['النشر', state.pub, 4]
   ];
   const note = $('note').value.trim();
