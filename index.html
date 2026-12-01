@@ -235,6 +235,20 @@ button{font:inherit;color:inherit}
   .actions>span:empty{display:none}
   .sendstep .btn{font-size:17px;padding:10px 16px}
 }
+
+.how-send{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.how-send li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;font-size:18px;line-height:1.75}
+.how-send .n{width:36px;height:36px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;flex:none}
+.say{background:var(--teal-w);border-radius:20px;padding:14px 16px;margin-bottom:16px;text-align:center}
+.say .prompts{margin-top:8px}
+.say .prompts span{background:#fff}
+.how-send+.send-wrap{margin:4px 0 18px}
+.rev-sum{margin-bottom:14px}
+.rev-sum summary{cursor:pointer;font-weight:600;color:var(--teal);padding:10px 4px;list-style:none;text-align:center}
+.rev-sum summary::-webkit-details-marker{display:none}
+.rev-sum summary::after{content:" ▾"}
+.rev-sum[open] summary::after{content:" ▴"}
+#waSend{width:100%;max-width:440px;min-height:64px;font-size:21px}
 </style>
 </head>
 <body>
@@ -309,32 +323,8 @@ button{font:inherit;color:inherit}
     <div class="actions"><span></span><button class="btn main" type="button" id="kindNext" data-go="3" disabled>التالي</button></div>
   </section>
 
-  <!-- 3: التسجيل -->
+  <!-- 3: البيانات -->
   <section class="screen" data-s="3">
-    <h2 class="q">والآن، قل ما في نفسك</h2>
-    <p class="hint">بلهجتك وبعفويتك، ولا تهتم بترتيب الكلام. حتى خمس دقائق.</p>
-    <div class="rec">
-      <button class="mic" id="micBtn" type="button" aria-label="ابدأ التسجيل">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></svg>
-      </button>
-      <div class="timer" id="timer">00:00</div>
-      <div class="mic-label" id="micLabel">اضغط الميكروفون وابدأ الكلام</div>
-      <div class="prompts" id="prompts"><span>لمن هذا الكلام؟</span><span>ماذا تشعر؟</span><span>ما الذي تريد أن يصل؟</span></div>
-      <div class="review hidden" id="review">
-        <audio id="player" controls></audio>
-        <div class="row"><button class="btn ghost" type="button" id="redo">↻ أعد التسجيل</button></div>
-      </div>
-      <div class="msg hidden" id="micErr"></div>
-    </div>
-    <div class="grow"></div>
-    <div class="actions">
-      <button class="link" type="button" id="waDirect">أفضّل الإرسال من واتساب مباشرة</button>
-      <button class="btn main" type="button" id="recNext" data-go="4" disabled>التالي</button>
-    </div>
-  </section>
-
-  <!-- 4: البيانات -->
-  <section class="screen" data-s="4">
     <h2 class="q">لمسات أخيرة</h2>
     <p class="hint">حتى أعرف كيف أناديك، وكيف تحب أن يكون النص.</p>
     <div class="field">
@@ -355,40 +345,34 @@ button{font:inherit;color:inherit}
       <textarea id="note" rows="3" placeholder="موعد تحتاج فيه النص؟ تفصيل تريدني أن أعرفه؟"></textarea>
     </div>
     <div class="grow"></div>
-    <div class="actions"><span></span><button class="btn main" type="button" id="detailsNext">راجع طلبك</button></div>
+    <div class="actions"><span></span><button class="btn main" type="button" id="detailsNext">التالي</button></div>
   </section>
 
-  <!-- 5: المراجعة -->
-  <section class="screen" data-s="5">
-    <h2 class="q">راجع طلبك</h2>
-    <p class="hint">كل شيء جاهز. تأكد من البيانات، ثم أرسلها إليّ.</p>
-    <div class="sum" id="sum"></div>
+  <!-- 4: الإرسال -->
+  <section class="screen" data-s="4">
+    <h2 class="q">بقيت خطوة واحدة</h2>
+    <p class="hint">تُرسل لي رسالتك الصوتية من واتساب، كما تفعل مع أصدقائك تماماً.</p>
+    <ol class="how-send">
+      <li><span class="n">١</span><span><b>اضغط الزر الأخضر</b> فيفتح واتساب ومعه بيانات طلبك جاهزة، فاضغط إرسال.</span></li>
+      <li><span class="n">٢</span><span><b>اضغط مطولاً على الميكروفون 🎙️</b> في المحادثة نفسها، وقل ما في نفسك بعفوية.</span></li>
+      <li><span class="n">٣</span><span><b>ارفع إصبعك</b> فتصلني رسالتك. وهذا كل شيء.</span></li>
+    </ol>
+    <div class="send-wrap">
+      <a class="btn wa" id="waSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>افتح واتساب وأرسل</a>
+    </div>
+    <div class="say">
+      <b>ماذا أقول؟</b>
+      <div class="prompts"><span>لمن هذا الكلام؟</span><span>ماذا تشعر؟</span><span>ما الذي تريد أن يصل؟</span><span>موقف أو ذكرى لا تُنسى</span></div>
+    </div>
+    <details class="rev-sum"><summary>راجع بيانات طلبك</summary><div class="sum" id="sum"></div></details>
     <div class="perks">
       <div>🎁 <b>الفقرة الأولى مجاناً</b>، تقرأها ثم تقرر.</div>
       <div>💳 <b>الدفع بالتحويل البنكي</b> بعد الاتفاق على السعر، ويصلك العمل كاملاً بعد وصول المبلغ.</div>
     </div>
-    <div class="send-wrap">
-      <h3 class="send-h">أرسل طلبك في خطوتين</h3>
-      <div class="sendstep" id="ss1">
-        <span class="n">١</span>
-        <div class="grow">
-          <button class="btn wa" type="button" id="sendBtn" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span id="sendLbl">جارٍ تجهيز التسجيل…</span></button>
-          <p class="minor" id="sendHint">اختر واتساب، ثم محادثتي، واضغط إرسال.</p>
-        </div>
-      </div>
-      <div class="sendstep" id="ss2">
-        <span class="n">٢</span>
-        <div class="grow">
-          <a class="btn wa off" id="waText" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>أرسل بيانات الطلب</a>
-          <p class="minor">تفتح المحادثة وفيها اسمك ونوع طلبك جاهزة، اضغط إرسال فقط.</p>
-        </div>
-      </div>
-      <div class="msg hidden" id="sendMsg"></div>
-    </div>
   </section>
 
-  <!-- 6: الختام -->
-  <section class="screen done" data-s="6">
+  <!-- 5: الختام -->
+  <section class="screen done" data-s="5">
     <div class="done-art"><img src="assets/window-800.jpg" width="800" height="447" alt="" loading="lazy"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></div>
     <h2 class="q" id="thanks">شكراً لك</h2>
         <p class="hint" style="margin-top:14px">ما الذي سيحدث الآن؟</p>
@@ -431,25 +415,26 @@ button{font:inherit;color:inherit}
       <details><summary>الخصوصية</summary><ul><li>لا أنشر شيئاً من كلامك أو نصك إلا بموافقتك الصريحة.</li><li>النص لك: تنشره باسمك أو تحتفظ به لنفسك.</li><li>أحذف رسالتك الصوتية بعد التسليم إن طلبت ذلك.</li></ul></details>
       <details><summary>هل يجب أن أتكلم بالفصحى؟</summary><p>أبداً. تكلّم بلهجتك، ودوري أن أحوّل كلامك إلى فصحى جميلة.</p></details>
       <details><summary>كم يستغرق العمل؟</summary><p>يختلف بحسب الطلب، وأخبرك بالموعد بعد سماع رسالتك. وإن كان عندك موعد محدد فاذكره في الملاحظة.</p></details>
-      <details><summary>التسجيل لا يعمل عندي</summary><p>اسمح للمتصفح باستخدام الميكروفون، أو اختر «أفضّل الإرسال من واتساب مباشرة» في خطوة التسجيل.</p></details>
+      <details><summary>كيف أرسل رسالتي الصوتية؟</summary><p>في آخر خطوة يفتح لك واتساب ومعه بيانات طلبك. أرسلها، ثم اضغط مطولاً على الميكروفون في المحادثة نفسها وتكلّم.</p></details>
     </div>
   </div>
 </aside>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js" defer></script>
 <script>
 {
 const WHATSAPP = "966504611134"; // رقم واتساب بالصيغة الدولية بدون +
-const MAX_SECONDS = 300;         // أقصى مدة للتسجيل: خمس دقائق
+const STEPS = 4;
 const OCCASIONS = [
   ['💌','رسالة إلى أمّ أو أب'],['🤝','وداع زميل متقاعد'],['🎓','تهنئة بتخرّج'],
   ['📚','شكر لمعلّم'],['🕊️','اعتذار صادق'],['🤲','رثاء عزيز'],
   ['🏡','حنين إلى مكان'],['💍','كلمة في زواج'],['💭','خاطرة تشغلني']
 ];
+const AR = '٠١٢٣٤٥٦٧٨٩';
 
 const $ = id => document.getElementById(id);
+const show = (el,on) => el.classList.toggle('hidden', !on);
 const screens = [...document.querySelectorAll('.screen')];
-const state = { file:null, mode:'share', step:0, occasion:'', kind:'', pub:'باسمي أنا، وأنشره بنفسي', blob:null, ext:'webm', url:'' };
+const state = { step:0, occasion:'', kind:'', pub:'باسمي أنا، وأنشره بنفسي' };
 
 function go(n){
   const back = n < state.step;
@@ -459,13 +444,13 @@ function go(n){
     s.classList.toggle('active', on);
     s.classList.toggle('rev', on && back);
   });
-  const inFlow = n >= 1 && n <= 5;
+  const inFlow = n >= 1 && n <= STEPS;
   $('progress').classList.toggle('hidden', !inFlow);
   if (inFlow){
-    $('bar').style.width = (n/5*100) + '%';
-    $('count').textContent = 'الخطوة ' + '٠١٢٣٤٥'[n] + ' من ٥';
+    $('bar').style.width = (n/STEPS*100) + '%';
+    $('count').textContent = 'الخطوة ' + AR[n] + ' من ' + AR[STEPS];
   }
-  if (n === 5) buildSummary();
+  if (n === 4) buildSend();
   window.scrollTo({top:0, behavior:'smooth'});
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
@@ -473,12 +458,14 @@ document.querySelectorAll('[data-skip]').forEach(b => b.addEventListener('click'
 $('backBtn').addEventListener('click', () => go(Math.max(0, state.step - 1)));
 $('home').addEventListener('click', () => go(0));
 
+/* المناسبات */
 $('chips').innerHTML = OCCASIONS.map(o => '<button class="chip" type="button" aria-pressed="false" data-v="'+o[1]+'"><span>'+o[0]+'</span>'+o[1]+'</button>').join('');
 function markChips(){ document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.v === state.occasion))); }
 document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
   state.occasion = c.dataset.v; markChips(); setTimeout(() => go(2), 280);
 }));
 
+/* اختيار من مجموعة بطاقات */
 function single(groupId, key, onPick){
   const btns = document.querySelectorAll('#'+groupId+' .opt');
   btns.forEach(b => b.addEventListener('click', () => {
@@ -490,213 +477,54 @@ function single(groupId, key, onPick){
 single('kinds', 'kind', () => { $('kindNext').disabled = false; setTimeout(() => go(3), 320); });
 single('pubs', 'pub');
 
-let recorder=null, chunks=[], stream=null, tick=null, secs=0;
-const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
-const show = (el,on) => el.classList.toggle('hidden', !on);
-
-function pickType(){
-  const types=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
-  if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
-  return types.find(t => MediaRecorder.isTypeSupported(t)) || '';
-}
-function startRec(){
-  show($('micErr'), false);
-  if (!navigator.mediaDevices || !window.MediaRecorder){
-    $('micErr').textContent = 'متصفحك لا يدعم التسجيل من الصفحة. اضغط «أفضّل الإرسال من واتساب مباشرة» في الأسفل.';
-    show($('micErr'), true); return;
-  }
-  navigator.mediaDevices.getUserMedia({audio:true}).then(s => {
-    stream = s; chunks = [];
-    const type = pickType();
-    recorder = type ? new MediaRecorder(s,{mimeType:type}) : new MediaRecorder(s);
-    const mt = recorder.mimeType || type || 'audio/webm';
-    state.ext = mt.includes('mp4') ? 'm4a' : (mt.includes('ogg') ? 'ogg' : 'webm');
-    recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-    recorder.onstop = () => {
-      state.blob = new Blob(chunks,{type:mt.split(';')[0]});
-      state.url = URL.createObjectURL(state.blob);
-      $('player').src = state.url;
-      show($('review'), true); show($('prompts'), false);
-      $('recNext').disabled = false;
-      stream.getTracks().forEach(t => t.stop());
-      prepareFile();
-    };
-    recorder.start();
-    secs = 0; $('timer').textContent = fmt(0);
-    $('micBtn').classList.add('on'); $('micBtn').setAttribute('aria-label','أوقف التسجيل');
-    $('micLabel').textContent = 'أسمعك… اضغط للإيقاف';
-    tick = setInterval(() => { secs++; $('timer').textContent = fmt(secs); if (secs >= MAX_SECONDS) stopRec(); }, 1000);
-  }).catch(() => {
-    $('micErr').textContent = 'لم أتمكن من الوصول إلى الميكروفون. اسمح للصفحة باستخدامه من إعدادات المتصفح، أو أرسل من واتساب مباشرة.';
-    show($('micErr'), true);
-  });
-}
-function stopRec(){
-  clearInterval(tick);
-  if (recorder && recorder.state !== 'inactive') recorder.stop();
-  $('micBtn').classList.remove('on'); $('micBtn').setAttribute('aria-label','ابدأ التسجيل');
-  $('micLabel').textContent = 'تم التسجيل ✓ استمع إليه ثم اضغط «التالي»';
-}
-$('micBtn').addEventListener('click', () => (recorder && recorder.state === 'recording') ? stopRec() : startRec());
-function resetRec(){
-  state.blob = null; state.url=''; state.file=null; $('player').removeAttribute('src');
-  resetSend();
-  show($('review'), false); show($('prompts'), true);
-  $('recNext').disabled = true; $('timer').textContent = '00:00';
-  $('micLabel').textContent = 'اضغط الميكروفون وابدأ الكلام';
-}
-$('redo').addEventListener('click', resetRec);
-
+/* البيانات */
 $('detailsNext').addEventListener('click', () => {
   if (!$('name').value.trim()){ show($('nameErr'), true); $('name').focus(); return; }
-  show($('nameErr'), false); go(5);
+  show($('nameErr'), false); go(4);
 });
 $('name').addEventListener('input', () => show($('nameErr'), false));
 $('name').addEventListener('keydown', e => { if (e.key === 'Enter') $('detailsNext').click(); });
 
+/* الإرسال */
 function esc(t){ return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function buildSummary(){
-  const rows = [
-    ['المناسبة', state.occasion || 'لم تُحدَّد', 1],
-    ['المطلوب', state.kind, 2],
-    ['الاسم', $('name').value.trim(), 4],
-    ['النشر', state.pub, 4]
-  ];
-  const note = $('note').value.trim();
-  if (note) rows.push(['ملاحظة', note, 4]);
-  $('sum').innerHTML = rows.map(r =>
-    '<div class="r"><span class="k">'+r[0]+'</span><span class="v">'+esc(r[1])+'</span><button class="ed" type="button" data-to="'+r[2]+'">تعديل</button></div>'
-  ).join('') + '<div class="r"><span class="k">التسجيل</span><span class="v">'+(state.url ? '<audio controls src="'+state.url+'"></audio>' : '—')+'</span><button class="ed" type="button" data-to="3">تعديل</button></div>';
-  $('sum').querySelectorAll('.ed').forEach(b => b.addEventListener('click', () => go(+b.dataset.to)));
-}
-function summaryText(){
+function message(){
   let t = 'السلام عليكم أستاذ أحمد،\nطلب جديد من صفحة «قل ما في نفسك»:\n'
         + '• الاسم: ' + $('name').value.trim() + '\n'
         + '• المناسبة: ' + (state.occasion || 'لم تُحدَّد') + '\n'
-        + '• المطلوب: ' + state.kind + '\n'
+        + '• المطلوب: ' + (state.kind || 'لم يُحدَّد') + '\n'
         + '• النشر: ' + state.pub;
   const note = $('note').value.trim();
   if (note) t += '\n• ملاحظة: ' + note;
-  return t;
+  return t + '\n\n🎙️ رسالتي الصوتية تصلك الآن.';
 }
-
-/* تجهيز التسجيل بصيغة يقبلها واتساب (m4a أو mp3) */
-function setSendBtn(ready, label){
-  $('sendBtn').disabled = !ready;
-  $('sendLbl').textContent = label;
+function buildSend(){
+  const rows = [
+    ['المناسبة', state.occasion || 'لم تُحدَّد', 1],
+    ['المطلوب', state.kind || 'لم يُحدَّد', 2],
+    ['الاسم', $('name').value.trim(), 3],
+    ['النشر', state.pub, 3]
+  ];
+  const note = $('note').value.trim();
+  if (note) rows.push(['ملاحظة', note, 3]);
+  $('sum').innerHTML = rows.map(r =>
+    '<div class="r"><span class="k">'+r[0]+'</span><span class="v">'+esc(r[1])+'</span><button class="ed" type="button" data-to="'+r[2]+'">تعديل</button></div>'
+  ).join('');
+  $('sum').querySelectorAll('.ed').forEach(b => b.addEventListener('click', () => go(+b.dataset.to)));
+  $('waSend').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
 }
-function wavFrom(samples, rate){
-  const buf = new ArrayBuffer(44 + samples.length*2), v = new DataView(buf);
-  const w = (o,t) => { for (let i=0;i<t.length;i++) v.setUint8(o+i, t.charCodeAt(i)); };
-  w(0,'RIFF'); v.setUint32(4,36+samples.length*2,true); w(8,'WAVE'); w(12,'fmt ');
-  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,rate,true);
-  v.setUint32(28,rate*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,samples.length*2,true);
-  for (let i=0;i<samples.length;i++) v.setInt16(44+i*2, samples[i], true);
-  return new Blob([buf],{type:'audio/wav'});
-}
-async function prepareFile(){
-  state.file = null;
-  setSendBtn(false, 'جارٍ تجهيز التسجيل…');
-  try{
-    if (state.ext === 'm4a'){            // آيفون: الصيغة مقبولة كما هي
-      state.file = new File([state.blob], 'voice-message.m4a', {type:'audio/mp4'});
-    } else {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const audio = await ctx.decodeAudioData(await state.blob.arrayBuffer());
-      const ch0 = audio.getChannelData(0), ch1 = audio.numberOfChannels > 1 ? audio.getChannelData(1) : null;
-      const pcm = new Int16Array(ch0.length);
-      for (let i=0;i<ch0.length;i++){
-        let x = ch1 ? (ch0[i]+ch1[i])/2 : ch0[i];
-        x = Math.max(-1, Math.min(1, x));
-        pcm[i] = x < 0 ? x*0x8000 : x*0x7FFF;
-      }
-      if (ctx.close) ctx.close();
-      let mp3 = null;
-      if (window.lamejs){
-        try{
-          const enc = new lamejs.Mp3Encoder(1, audio.sampleRate, 64), parts = [];
-          for (let i=0;i<pcm.length;i+=1152){
-            const out = enc.encodeBuffer(pcm.subarray(i, i+1152));
-            if (out.length) parts.push(new Uint8Array(out));
-            if (i % (1152*400) === 0) await new Promise(r => setTimeout(r));
-          }
-          const last = enc.flush(); if (last.length) parts.push(new Uint8Array(last));
-          mp3 = new File(parts, 'voice-message.mp3', {type:'audio/mpeg'});
-        } catch(e){ mp3 = null; }
-      }
-      if (mp3) state.file = mp3;
-      else {
-        // بديل بلا مكتبات: WAV بجودة الصوت البشري (16 ألف هرتز) لتصغير الحجم
-        const ratio = audio.sampleRate / 16000, n = Math.floor(pcm.length / ratio), small = new Int16Array(n);
-        for (let i=0;i<n;i++) small[i] = pcm[Math.floor(i*ratio)];
-        state.file = new File([wavFrom(small, 16000)], 'voice-message.wav', {type:'audio/wav'});
-      }
-    }
-  } catch(e){
-    state.file = new File([state.blob], 'voice-message.' + state.ext, {type: state.blob.type});
-  }
-  const canShare = !!(navigator.canShare && navigator.canShare({files:[state.file]}));
-  state.mode = canShare ? 'share' : 'download';
-  setSendBtn(true, canShare ? 'أرسل التسجيل' : 'نزّل التسجيل');
-  $('sendHint').textContent = canShare
-    ? 'اختر واتساب، ثم محادثتي، واضغط إرسال.'
-    : 'سيُحفظ التسجيل على جهازك، لترفقه في المحادثة في الخطوة التالية.';
-}
-function resetSend(){
-  $('ss1').classList.remove('ok'); $('ss2').classList.remove('ok');
-  $('waText').classList.add('off'); show($('sendMsg'), false);
-  setSendBtn(false, 'جارٍ تجهيز التسجيل…');
-}
-function stepOneDone(){
-  $('ss1').classList.add('ok');
-  $('waText').classList.remove('off');
-  $('waText').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(summaryText() + (state.mode === 'download' ? '\n(التسجيل مرفق)' : ''));
-  $('ss2').scrollIntoView({behavior:'smooth', block:'center'});
-}
-
-$('sendBtn').addEventListener('click', () => {
-  const f = state.file;
-  if (!f) return;
-  show($('sendMsg'), false);
-  if (state.mode === 'share'){
-    navigator.share({files:[f]}).then(stepOneDone).catch(err => {
-      if (err && err.name === 'AbortError') return;   // ألغى المشاركة بنفسه
-      state.mode = 'download';
-      $('sendMsg').textContent = 'تعذّرت المشاركة المباشرة، فاضغط الزر مرة أخرى لتنزيل التسجيل ثم أرفقه في المحادثة.';
-      show($('sendMsg'), true);
-      setSendBtn(true, 'نزّل التسجيل');
-    });
-    return;
-  }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(f); a.download = f.name;
-  document.body.appendChild(a); a.click(); a.remove();
-  $('sendMsg').innerHTML = 'نُزِّل التسجيل باسم «' + esc(f.name) + '». في الخطوة التالية تفتح المحادثة: <b>أرفق الملف فيها ثم اضغط إرسال.</b>';
-  show($('sendMsg'), true);
-  stepOneDone();
-});
-
-$('waText').addEventListener('click', () => {
-  $('ss2').classList.add('ok');
+$('waSend').addEventListener('click', () => {
   $('thanks').textContent = 'شكراً لك يا ' + $('name').value.trim();
-  setTimeout(() => go(6), 900);
-});
-
-$('waDirect').addEventListener('click', () => {
-  const msg = 'السلام عليكم أستاذ أحمد، أريد خدمة «قل ما في نفسك»'
-    + (state.kind ? ' (' + state.kind + ')' : '')
-    + (state.occasion ? '، والمناسبة: ' + state.occasion : '')
-    + '. سأرسل لك رسالتي الصوتية الآن.';
-  location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+  setTimeout(() => go(5), 1200);
 });
 
 $('restart').addEventListener('click', () => {
   state.occasion=''; state.kind=''; markChips();
   document.querySelectorAll('#kinds .opt').forEach(b => b.setAttribute('aria-pressed','false'));
-  $('kindNext').disabled = true; resetRec(); $('note').value='';
+  $('kindNext').disabled = true; $('note').value='';
   go(0);
 });
 
+/* الدرج الجانبي */
 const drawer = $('drawer'), scrim = $('scrim');
 let lastFocus = null;
 function openDr(){
