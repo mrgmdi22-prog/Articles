@@ -202,6 +202,14 @@ button{font:inherit;color:inherit}
 .dr-cover img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
 .drawer .dr-body{padding-top:0}
 .drawer .profile .big{margin-top:-58px;position:relative}
+
+.send-h{font-size:22px;margin:0 0 12px}
+.sendstep{display:flex;gap:14px;align-items:flex-start;text-align:start;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.sendstep .n{width:38px;height:38px;border-radius:50%;background:var(--teal-w);color:var(--teal);display:grid;place-items:center;font-family:var(--display);font-size:20px;font-weight:700;flex:none;margin-top:9px}
+.sendstep.ok .n{background:var(--teal);color:#fff}
+.sendstep .btn{width:100%;min-height:58px;font-size:19px}
+.sendstep .minor{margin:8px 0 0;font-size:15px}
+.btn.off{opacity:.4;pointer-events:none;box-shadow:none}
 </style>
 </head>
 <body>
@@ -334,11 +342,22 @@ button{font:inherit;color:inherit}
       <div>💳 <b>الدفع بالتحويل البنكي</b> بعد الاتفاق على السعر، ويصلك العمل كاملاً بعد وصول المبلغ.</div>
     </div>
     <div class="send-wrap">
-      <button class="btn wa" type="button" id="sendBtn">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-        أرسلها عبر واتساب
-      </button>
-      <p class="minor">سيفتح واتساب ومعه تسجيلك وبيانات طلبك.</p>
+      <h3 class="send-h">أرسل طلبك في خطوتين</h3>
+      <div class="sendstep" id="ss1">
+        <span class="n">١</span>
+        <div class="grow">
+          <button class="btn wa" type="button" id="sendBtn" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span id="sendLbl">جارٍ تجهيز التسجيل…</span></button>
+          <p class="minor" id="sendHint">اختر واتساب، ثم محادثتي، واضغط إرسال.</p>
+        </div>
+      </div>
+      <div class="sendstep" id="ss2">
+        <span class="n">٢</span>
+        <div class="grow">
+          <a class="btn wa off" id="waText" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>أرسل بيانات الطلب</a>
+          <p class="minor">تفتح المحادثة وفيها اسمك ونوع طلبك جاهزة، اضغط إرسال فقط.</p>
+        </div>
+      </div>
+      <div class="msg hidden" id="sendMsg"></div>
     </div>
   </section>
 
@@ -346,8 +365,7 @@ button{font:inherit;color:inherit}
   <section class="screen done" data-s="6">
     <div class="done-art"><img src="assets/window-800.jpg" width="800" height="447" alt="" loading="lazy"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></div>
     <h2 class="q" id="thanks">شكراً لك</h2>
-    <div class="msg hidden" id="fallbackMsg"></div>
-    <p class="hint" style="margin-top:14px">ما الذي سيحدث الآن؟</p>
+        <p class="hint" style="margin-top:14px">ما الذي سيحدث الآن؟</p>
     <ol class="next">
       <li>أستمع إلى رسالتك بعناية.</li>
       <li>أرسل إليك الفقرة الأولى مجاناً عبر واتساب.</li>
@@ -392,6 +410,7 @@ button{font:inherit;color:inherit}
   </div>
 </aside>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js" defer></script>
 <script>
 {
 const WHATSAPP = "966504611134"; // رقم واتساب بالصيغة الدولية بدون +
@@ -404,7 +423,7 @@ const OCCASIONS = [
 
 const $ = id => document.getElementById(id);
 const screens = [...document.querySelectorAll('.screen')];
-const state = { step:0, occasion:'', kind:'', pub:'باسمي أنا، وأنشره بنفسي', blob:null, ext:'webm', url:'' };
+const state = { file:null, mode:'share', step:0, occasion:'', kind:'', pub:'باسمي أنا، وأنشره بنفسي', blob:null, ext:'webm', url:'' };
 
 function go(n){
   const back = n < state.step;
@@ -474,6 +493,7 @@ function startRec(){
       show($('review'), true); show($('prompts'), false);
       $('recNext').disabled = false;
       stream.getTracks().forEach(t => t.stop());
+      prepareFile();
     };
     recorder.start();
     secs = 0; $('timer').textContent = fmt(0);
@@ -493,7 +513,8 @@ function stopRec(){
 }
 $('micBtn').addEventListener('click', () => (recorder && recorder.state === 'recording') ? stopRec() : startRec());
 function resetRec(){
-  state.blob = null; state.url=''; $('player').removeAttribute('src');
+  state.blob = null; state.url=''; state.file=null; $('player').removeAttribute('src');
+  resetSend();
   show($('review'), false); show($('prompts'), true);
   $('recNext').disabled = true; $('timer').textContent = '00:00';
   $('micLabel').textContent = 'اضغط الميكروفون وابدأ الكلام';
@@ -533,25 +554,106 @@ function summaryText(){
   return t;
 }
 
+/* تجهيز التسجيل بصيغة يقبلها واتساب (m4a أو mp3) */
+function setSendBtn(ready, label){
+  $('sendBtn').disabled = !ready;
+  $('sendLbl').textContent = label;
+}
+function wavFrom(samples, rate){
+  const buf = new ArrayBuffer(44 + samples.length*2), v = new DataView(buf);
+  const w = (o,t) => { for (let i=0;i<t.length;i++) v.setUint8(o+i, t.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4,36+samples.length*2,true); w(8,'WAVE'); w(12,'fmt ');
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,rate,true);
+  v.setUint32(28,rate*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,samples.length*2,true);
+  for (let i=0;i<samples.length;i++) v.setInt16(44+i*2, samples[i], true);
+  return new Blob([buf],{type:'audio/wav'});
+}
+async function prepareFile(){
+  state.file = null;
+  setSendBtn(false, 'جارٍ تجهيز التسجيل…');
+  try{
+    if (state.ext === 'm4a'){            // آيفون: الصيغة مقبولة كما هي
+      state.file = new File([state.blob], 'voice-message.m4a', {type:'audio/mp4'});
+    } else {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const audio = await ctx.decodeAudioData(await state.blob.arrayBuffer());
+      const ch0 = audio.getChannelData(0), ch1 = audio.numberOfChannels > 1 ? audio.getChannelData(1) : null;
+      const pcm = new Int16Array(ch0.length);
+      for (let i=0;i<ch0.length;i++){
+        let x = ch1 ? (ch0[i]+ch1[i])/2 : ch0[i];
+        x = Math.max(-1, Math.min(1, x));
+        pcm[i] = x < 0 ? x*0x8000 : x*0x7FFF;
+      }
+      if (ctx.close) ctx.close();
+      let mp3 = null;
+      if (window.lamejs){
+        try{
+          const enc = new lamejs.Mp3Encoder(1, audio.sampleRate, 64), parts = [];
+          for (let i=0;i<pcm.length;i+=1152){
+            const out = enc.encodeBuffer(pcm.subarray(i, i+1152));
+            if (out.length) parts.push(new Uint8Array(out));
+            if (i % (1152*400) === 0) await new Promise(r => setTimeout(r));
+          }
+          const last = enc.flush(); if (last.length) parts.push(new Uint8Array(last));
+          mp3 = new File(parts, 'voice-message.mp3', {type:'audio/mpeg'});
+        } catch(e){ mp3 = null; }
+      }
+      if (mp3) state.file = mp3;
+      else {
+        // بديل بلا مكتبات: WAV بجودة الصوت البشري (16 ألف هرتز) لتصغير الحجم
+        const ratio = audio.sampleRate / 16000, n = Math.floor(pcm.length / ratio), small = new Int16Array(n);
+        for (let i=0;i<n;i++) small[i] = pcm[Math.floor(i*ratio)];
+        state.file = new File([wavFrom(small, 16000)], 'voice-message.wav', {type:'audio/wav'});
+      }
+    }
+  } catch(e){
+    state.file = new File([state.blob], 'voice-message.' + state.ext, {type: state.blob.type});
+  }
+  const canShare = !!(navigator.canShare && navigator.canShare({files:[state.file]}));
+  state.mode = canShare ? 'share' : 'download';
+  setSendBtn(true, canShare ? 'أرسل التسجيل' : 'نزّل التسجيل');
+  $('sendHint').textContent = canShare
+    ? 'اختر واتساب، ثم محادثتي، واضغط إرسال.'
+    : 'سيُحفظ التسجيل على جهازك، لترفقه في المحادثة في الخطوة التالية.';
+}
+function resetSend(){
+  $('ss1').classList.remove('ok'); $('ss2').classList.remove('ok');
+  $('waText').classList.add('off'); show($('sendMsg'), false);
+  setSendBtn(false, 'جارٍ تجهيز التسجيل…');
+}
+function stepOneDone(){
+  $('ss1').classList.add('ok');
+  $('waText').classList.remove('off');
+  $('waText').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(summaryText() + (state.mode === 'download' ? '\n(التسجيل مرفق)' : ''));
+  $('ss2').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
 $('sendBtn').addEventListener('click', () => {
-  if (!state.blob) { go(3); return; }
-  const text = summaryText();
-  const file = new File([state.blob], 'رسالة-صوتية.' + state.ext, {type: state.blob.type});
-  $('thanks').textContent = 'شكراً لك يا ' + $('name').value.trim();
-  if (navigator.canShare && navigator.canShare({files:[file]})){
-    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
-    navigator.share({files:[file], text:text}).then(() => {
-      $('fallbackMsg').innerHTML = 'إن لم تظهر بيانات طلبك مع التسجيل في واتساب، فقد نسختها لك: <b>الصقها في المحادثة.</b>';
-      show($('fallbackMsg'), true); go(6);
-    }).catch(() => {});
+  const f = state.file;
+  if (!f) return;
+  show($('sendMsg'), false);
+  if (state.mode === 'share'){
+    navigator.share({files:[f]}).then(stepOneDone).catch(err => {
+      if (err && err.name === 'AbortError') return;   // ألغى المشاركة بنفسه
+      state.mode = 'download';
+      $('sendMsg').textContent = 'تعذّرت المشاركة المباشرة، فاضغط الزر مرة أخرى لتنزيل التسجيل ثم أرفقه في المحادثة.';
+      show($('sendMsg'), true);
+      setSendBtn(true, 'نزّل التسجيل');
+    });
     return;
   }
   const a = document.createElement('a');
-  a.href = state.url; a.download = file.name;
+  a.href = URL.createObjectURL(f); a.download = f.name;
   document.body.appendChild(a); a.click(); a.remove();
-  window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text + '\n(التسجيل مرفق)'), '_blank');
-  $('fallbackMsg').innerHTML = 'نُزِّل تسجيلك على جهازك باسم «' + esc(file.name) + '»، وفُتحت محادثة واتساب وفيها بيانات طلبك. <b>أرفق ملف التسجيل في المحادثة ثم اضغط إرسال.</b>';
-  show($('fallbackMsg'), true); go(6);
+  $('sendMsg').innerHTML = 'نُزِّل التسجيل باسم «' + esc(f.name) + '». في الخطوة التالية تفتح المحادثة: <b>أرفق الملف فيها ثم اضغط إرسال.</b>';
+  show($('sendMsg'), true);
+  stepOneDone();
+});
+
+$('waText').addEventListener('click', () => {
+  $('ss2').classList.add('ok');
+  $('thanks').textContent = 'شكراً لك يا ' + $('name').value.trim();
+  setTimeout(() => go(6), 900);
 });
 
 $('waDirect').addEventListener('click', () => {
@@ -559,13 +661,13 @@ $('waDirect').addEventListener('click', () => {
     + (state.kind ? ' (' + state.kind + ')' : '')
     + (state.occasion ? '، والمناسبة: ' + state.occasion : '')
     + '. سأرسل لك رسالتي الصوتية الآن.';
-  window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
+  location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
 });
 
 $('restart').addEventListener('click', () => {
   state.occasion=''; state.kind=''; markChips();
   document.querySelectorAll('#kinds .opt').forEach(b => b.setAttribute('aria-pressed','false'));
-  $('kindNext').disabled = true; resetRec(); $('note').value=''; show($('fallbackMsg'), false);
+  $('kindNext').disabled = true; resetRec(); $('note').value='';
   go(0);
 });
 
