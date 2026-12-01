@@ -289,6 +289,18 @@ button{font:inherit;color:inherit}
 .bio.epi{color:var(--soft);font-size:17px;border-inline-start:3px solid var(--sand);padding-inline-start:12px}
 .epi-w{max-width:520px;margin:6px auto 4px;font-size:17px;line-height:1.95;color:var(--sand);font-family:var(--display);padding:10px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .epi-d{max-width:460px;margin:0 auto 20px;font-size:17px;line-height:1.95;color:var(--soft);background:var(--sand-w);border-radius:16px;padding:12px 16px}
+.pay{background:#fff;border:2px solid var(--sand);border-radius:22px;padding:16px 18px;margin-bottom:16px;transition:border-color .2s}
+.pay.ok{border-color:var(--teal)}
+.pay-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.pay-h span{font-size:26px}
+.pay-h b{font-family:var(--display);font-size:22px;color:var(--sand)}
+.pay>p{margin:0 0 10px;font-size:17px;line-height:1.85}
+.pay-steps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;counter-reset:p}
+.pay-steps li{position:relative;background:var(--sand-w);border-radius:14px;padding:8px 14px;padding-inline-start:44px;font-size:16px;line-height:1.75}
+.pay-steps li::before{counter-increment:p;content:counter(p,arabic-indic);position:absolute;inset-inline-start:12px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--sand);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.agree{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:17px;font-weight:600;line-height:1.7;padding:10px 12px;border-radius:14px;background:var(--paper)}
+.agree input{width:24px;height:24px;margin-top:3px;accent-color:var(--teal);flex:none}
+.agree-hint{font-size:15px;color:var(--sand);margin:0 0 8px;text-align:center}
 </style>
 </head>
 <body>
@@ -426,6 +438,16 @@ button{font:inherit;color:inherit}
       <div class="send-wrap"><a class="btn wa off" id="waUp" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>أرسل طلبي وتسجيلي</a>
       <p class="minor">يفتح واتساب ومعه بيانات طلبك ورابط تسجيلك في رسالة واحدة، فاضغط إرسال فقط.</p></div>
     </div>
+    <div class="pay" id="payBox">
+      <div class="pay-h"><span>💳</span><b>هذه خدمة مدفوعة</b></div>
+      <p>الكتابة عمل يُقدَّر بقدره؛ لذا تُقدَّم الخدمة <b>بمقابل مالي</b> يُحدَّد بحسب نوع طلبك وطوله.</p>
+      <ol class="pay-steps">
+        <li><b>مجاناً:</b> أستمع إلى رسالتك، وأرسل لك الفقرة الأولى مع <b>السعر والموعد</b>.</li>
+        <li><b>إن رضيت:</b> تحوّل المبلغ تحويلاً بنكياً.</li>
+        <li><b>بعد وصول المبلغ:</b> يصلك العمل كاملاً.</li>
+      </ol>
+      <label class="agree"><input type="checkbox" id="agree"> <span>علمتُ أن الخدمة مدفوعة، وأن السعر يصلني قبل أي دفع.</span></label>
+    </div>
     <div id="vnMode">
     <div class="privacy-note"><span>🔒</span><p><b>لماذا واتساب؟ حفاظاً على خصوصيتك.</b> رسالتك الصوتية تصلني مباشرة في محادثة خاصة بيننا، مشفّرة من طرف إلى طرف، ولا تُحفظ على هذا الموقع ولا على أي سحابة.</p></div>
     <ol class="how-send">
@@ -434,7 +456,8 @@ button{font:inherit;color:inherit}
       <li><span class="n">٣</span><span><b>ارفع إصبعك</b> فتصلني رسالتك. وهذا كل شيء.</span></li>
     </ol>
     <div class="send-wrap">
-      <a class="btn wa" id="waSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>افتح واتساب وأرسل</a>
+      <p class="agree-hint" id="agreeHint">ضع علامة على «علمتُ أن الخدمة مدفوعة» أعلاه ليعمل الزر.</p>
+      <a class="btn wa off" id="waSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>افتح واتساب وأرسل</a>
     </div>
     <div class="say">
       <b>ماذا أقول؟</b><small class="say-s">هذه الأسئلة تُرسل معك في الرسالة، فتبقى أمامك وأنت تسجّل.</small>
@@ -442,10 +465,6 @@ button{font:inherit;color:inherit}
     </div>
     </div>
     <details class="rev-sum"><summary>راجع بيانات طلبك</summary><div class="sum" id="sum"></div></details>
-    <div class="perks">
-      <div>🎁 <b>الفقرة الأولى مجاناً</b>، تقرأها ثم تقرر.</div>
-      <div>💳 <b>الدفع بالتحويل البنكي</b> بعد الاتفاق على السعر، ويصلك العمل كاملاً بعد وصول المبلغ.</div>
-    </div>
   </section>
 
   <!-- 6: الختام -->
@@ -717,7 +736,7 @@ function details(){
         + '• النشر: ' + state.pub;
   const note = $('note').value.trim();
   if (note) t += '\n• ملاحظة: ' + note;
-  return t;
+  return t + '\n• ✓ علمتُ أن الخدمة مدفوعة';
 }
 const waLink = text => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
 
@@ -780,7 +799,7 @@ async function startUpload(){
 function readyToSend(){
   setUp(100, 'تسجيلك جاهز ✓', true);
   $('waUp').href = waLink(details() + '\n\n🎧 تسجيلي الصوتي:\n' + state.link);
-  $('waUp').classList.remove('off');
+  if ($('agree').checked) $('waUp').classList.remove('off');
 }
 function uploadFailed(){
   uploadingFor = null;
@@ -796,6 +815,13 @@ function finish(){
   setTimeout(() => go(6), 1200);
 }
 $('waSend').addEventListener('click', finish);
+$('agree').addEventListener('change', () => {
+  const ok = $('agree').checked;
+  $('waSend').classList.toggle('off', !ok);
+  $('waUp').classList.toggle('off', !ok || !state.link);
+  show($('agreeHint'), !ok);
+  $('payBox').classList.toggle('ok', ok);
+});
 $('waUp').addEventListener('click', finish);
 
 $('restart').addEventListener('click', () => {
