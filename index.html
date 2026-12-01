@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قل ما في نفسك | أحمد بن سالم</title>
+<meta name="description" content="أرسل لي ما يختلج في نفسك برسالة صوتية، وأعيده إليك مقالاً أو صورة أو الاثنين معاً.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFCFA; --card:#FFFFFF; --ink:#28383D; --ink-soft:#56686D; --line:#E2E8E4;
+  --teal:#23827C; --teal-wash:#DDF1EE; --sand:#A9733F; --sand-wash:#F7ECDD;
+  --sky:#3F729B; --sky-wash:#E5F0F8; --blossom:#B45F79; --blossom-wash:#FBEDF0;
+  --wa:#1E9E55; --rec:#C8504A;
+  --display:'El Messiri','IBM Plex Sans Arabic',Tahoma,sans-serif;
+  --body:'IBM Plex Sans Arabic',Tahoma,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.9}
+a{color:var(--teal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--display);line-height:1.4;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(27px,4.4vw,36px)}
+h3{font-size:23px}
+p{margin:0 0 1em}
+
+/* top bar */
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{font-family:var(--display);font-size:22px;font-weight:700;color:var(--ink);text-decoration:none}
+.brand small{display:block;font-family:var(--body);font-size:14px;font-weight:500;color:var(--ink-soft);line-height:1.2}
+.top nav a{font-size:17px;text-decoration:none;color:var(--ink-soft);margin-inline-start:18px}
+.top nav a:hover{color:var(--teal)}
+@media(max-width:640px){.top nav a.hide-sm{display:none}}
+
+/* hero */
+.hero{padding:56px 0 30px;text-align:center}
+.kicker{display:inline-block;background:var(--teal-wash);color:var(--teal);font-weight:600;font-size:16px;padding:4px 16px;border-radius:99px;margin-bottom:14px}
+.hero p.lead{font-size:22px;color:var(--ink-soft);max-width:680px;margin:0 auto}
+
+/* recorder */
+.rec-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 24px;margin:34px auto 10px;max-width:720px;box-shadow:0 10px 30px rgba(40,56,61,.06)}
+.rec-card h2{text-align:center;font-size:28px}
+.rec-hint{text-align:center;color:var(--ink-soft);font-size:17px}
+.mic-zone{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 8px}
+.mic{width:122px;height:122px;border-radius:50%;border:0;cursor:pointer;background:var(--teal);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px var(--teal-wash);transition:transform .15s}
+.mic:hover{transform:scale(1.04)}
+.mic svg{width:52px;height:52px}
+.mic.on{background:var(--rec);box-shadow:0 0 0 10px #F6DEDC;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px #F6DEDC}}
+.timer{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:1px;direction:ltr}
+.mic-label{font-size:19px;font-weight:600}
+audio{width:100%;margin:8px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.fields{display:grid;gap:16px;margin-top:22px}
+.fields label{display:block;font-weight:600;font-size:18px;margin-bottom:6px}
+.fields input,.fields select,.fields textarea{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.fields input:focus,.fields select:focus,.fields textarea:focus{outline:none;border-color:var(--teal)}
+.choices{display:grid;gap:8px}
+.choices label{display:flex;gap:10px;align-items:center;font-weight:500;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;margin:0}
+.choices input{width:auto;accent-color:var(--teal);transform:scale(1.3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:19px;font-weight:600;padding:13px 26px;border-radius:99px;border:0;cursor:pointer;text-decoration:none}
+.btn.main{background:var(--teal);color:#fff}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.send-box{margin-top:22px;text-align:center}
+.note{font-size:16px;color:var(--ink-soft);margin-top:10px}
+.alt{text-align:center;margin:18px 0 0;font-size:17px}
+.hidden{display:none!important}
+.msg{background:var(--sand-wash);border-radius:14px;padding:12px 16px;font-size:17px;margin-top:14px}
+
+/* sections */
+section.block{padding:54px 0}
+section.block.wash{background:var(--teal-wash)}
+.center{text-align:center}
+.sub{color:var(--ink-soft);max-width:680px;margin:0 auto 26px;text-align:center}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.steps .card b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--teal-wash);color:var(--teal);font-family:var(--display);font-size:22px;margin-bottom:10px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.pk .card{border-top:6px solid var(--c)}
+.pk .tag{display:inline-block;font-size:15px;font-weight:600;color:var(--c);background:var(--w);padding:2px 12px;border-radius:99px;margin-bottom:8px}
+.pk ul{margin:0;padding-inline-start:20px}
+.pk .best{box-shadow:0 0 0 2px var(--teal)}
+.gift{margin-top:24px;background:var(--sand-wash);border-radius:20px;padding:20px 24px;text-align:center;font-size:19px}
+.pay{text-align:center;margin:16px 0 0;font-size:19px;color:var(--ink)}
+.occ{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.occ span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-size:18px}
+.privacy{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.badge{display:flex;gap:18px;align-items:center;max-width:720px;margin:0 auto;background:#fff;border:1.5px solid var(--teal);border-radius:22px;padding:20px 24px}
+.badge .seal{flex:none;width:68px;height:68px;border-radius:50%;background:var(--teal-wash);display:grid;place-items:center;color:var(--teal)}
+.badge .seal svg{width:36px;height:36px}
+.badge b{font-family:var(--display);font-size:21px;display:block}
+.badge small{display:block;color:var(--ink-soft);font-size:16px}
+.writings{text-align:center}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--ink-soft);font-size:17px}
+footer a{text-decoration:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">قل ما في نفسك<small>أحمد بن سالم</small></a>
+    <nav>
+      <a href="#how" class="hide-sm">كيف تعمل</a>
+      <a href="#packages" class="hide-sm">الباقات</a>
+      <a href="https://ahmedchoices.com">الموقع الرئيسي</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">خدمة الصياغة الأدبية</span>
+    <h1>في نفسك كلام لا تجد له عبارة؟</h1>
+    <p class="lead">تكلّم كما تتكلم مع صديق، وأرسل لي رسالتك الصوتية، وأعيدها إليك مقالاً يشبهك، أو صورة تحمل كلماتك، أو الاثنين معاً.</p>
+
+    <div class="rec-card" id="record">
+      <h2>سجّل رسالتك</h2>
+      <p class="rec-hint">لا تهتم بترتيب الكلام ولا بالفصحى. قل ما في نفسك بعفوية، حتى خمس دقائق.</p>
+
+      <div class="mic-zone">
+        <button class="mic" id="micBtn" type="button" aria-label="ابدأ التسجيل">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></svg>
+        </button>
+        <div class="timer" id="timer">00:00</div>
+        <div class="mic-label" id="micLabel">اضغط لتبدأ التسجيل</div>
+      </div>
+
+      <div id="review" class="hidden">
+        <audio id="player" controls></audio>
+        <div class="row"><button class="btn ghost" id="redo" type="button">أعد التسجيل</button></div>
+      </div>
+
+      <div class="msg hidden" id="micErr"></div>
+
+      <div class="fields">
+        <div>
+          <label for="name">اسمك</label>
+          <input id="name" type="text" placeholder="الاسم الذي أناديك به">
+        </div>
+        <div>
+          <label>ماذا تريد؟</label>
+          <div class="choices">
+            <label><input type="radio" name="kind" value="مقال وصورة" checked> مقال وصورة معاً</label>
+            <label><input type="radio" name="kind" value="مقال"> مقال فقط</label>
+            <label><input type="radio" name="kind" value="صورة باقتباس"> صورة تحمل عبارة من كلامك</label>
+          </div>
+        </div>
+        <div>
+          <label for="pub">باسم من يكون النص؟</label>
+          <select id="pub">
+            <option>باسمي أنا، وأنشره بنفسي</option>
+            <option>بلا اسم، يبقى لي وحدي</option>
+            <option>يمكنك نشره نموذجاً لأعمالك دون ذكر اسمي</option>
+          </select>
+        </div>
+        <div>
+          <label for="note">ملاحظة (اختياري)</label>
+          <textarea id="note" rows="3" placeholder="لمن الرسالة؟ مناسبة معينة؟ موعد تحتاجه فيه؟"></textarea>
+        </div>
+      </div>
+
+      <div class="send-box">
+        <button class="btn wa" id="sendBtn" type="button" disabled>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+          أرسل رسالتي
+        </button>
+        <p class="note" id="sendNote">سجّل رسالتك أولاً، ثم اضغط «أرسل رسالتي» واختر واتساب.</p>
+      </div>
+      <div class="msg hidden" id="fallbackMsg"></div>
+
+      <p class="alt">تفضّل الطريقة المعتادة؟ <a href="#" id="waDirect">أرسل رسالتك الصوتية مباشرة عبر واتساب</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="block wash" id="how">
+  <div class="wrap">
+    <h2 class="center">كيف تعمل الخدمة؟</h2>
+    <p class="sub">أربع خطوات بسيطة، وتسير أنت معي في كل واحدة منها.</p>
+    <ol class="steps">
+      <li class="card"><b>١</b><h3>تتكلّم</h3><p>تسجّل ما في نفسك بلا تكلّف، بلهجتك وكلماتك.</p></li>
+      <li class="card"><b>٢</b><h3>أُصغي</h3><p>أسمع رسالتك جيداً، وأسألك إن احتجت إلى توضيح.</p></li>
+      <li class="card"><b>٣</b><h3>أكتب</h3><p>أصوغ كلامك نصاً فصيحاً يحفظ صوتك وفكرتك وشعورك.</p></li>
+      <li class="card"><b>٤</b><h3>تستلم</h3><p>يصلك النص في ملف أنيق، ومعه الصورة إن طلبتها.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="packages">
+  <div class="wrap">
+    <h2 class="center">الباقات</h2>
+    <p class="sub">بعد سماع رسالتك أخبرك بالسعر والموعد، ولا تدفع شيئاً قبل أن نتفق.</p>
+    <div class="pk">
+      <div class="card" style="--c:var(--sky);--w:var(--sky-wash)">
+        <span class="tag">صورة</span>
+        <h3>عبارة في صورة</h3>
+        <ul><li>أختار من كلامك أجمل عبارة</li><li>أصممها في صورة أنيقة</li><li>جاهزة للمشاركة</li></ul>
+      </div>
+      <div class="card" style="--c:var(--sand);--w:var(--sand-wash)">
+        <span class="tag">مقال</span>
+        <h3>مقال يشبهك</h3>
+        <ul><li>صياغة أدبية لكلامك</li><li>ملف PDF مرتب</li><li>تعديل واحد بعد التسليم</li></ul>
+      </div>
+      <div class="card best" style="--c:var(--teal);--w:var(--teal-wash)">
+        <span class="tag">الأكمل</span>
+        <h3>مقال وصورة</h3>
+        <ul><li>المقال كاملاً</li><li>صورة تحمل أجمل عباراته</li><li>تعديل واحد بعد التسليم</li></ul>
+      </div>
+    </div>
+    <div class="gift">🎁 <b>جرّبني أولاً:</b> أرسل رسالتك، وتصلك الفقرة الأولى مجاناً، ثم تقرر.</div>
+    <p class="pay">💳 <b>الدفع:</b> بالتحويل البنكي بعد الاتفاق على السعر، ويصلك العمل كاملاً بعد وصول المبلغ.</p>
+  </div>
+</section>
+
+<section class="block wash">
+  <div class="wrap">
+    <h2 class="center">لكل مناسبة كلمة</h2>
+    <p class="sub">بعض ما يكتبه الناس حين تعجز الكلمات:</p>
+    <div class="occ">
+      <span>رسالة إلى أمّ أو أب</span><span>وداع زميل متقاعد</span><span>تهنئة بتخرّج</span>
+      <span>شكر لمعلّم</span><span>اعتذار صادق</span><span>رثاء عزيز</span>
+      <span>حنين إلى مكان</span><span>كلمة في زواج</span><span>خاطرة تشغلك</span>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="center">رسالتك في أمان</h2>
+    <p class="sub">ما تقوله لي يبقى بيننا.</p>
+    <div class="privacy">
+      <div class="card"><h3>لا نشر دون إذنك</h3><p>لا أنشر شيئاً من كلامك أو نصك إلا بموافقتك الصريحة.</p></div>
+      <div class="card"><h3>النص لك</h3><p>تنشره باسمك، أو تحتفظ به لنفسك، والقرار قرارك.</p></div>
+      <div class="card"><h3>حذف التسجيل</h3><p>أحذف رسالتك الصوتية بعد تسليم العمل إن طلبت ذلك.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block wash">
+  <div class="wrap">
+    <div class="badge">
+      <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+      <div>
+        <b>ممارس حر موثّق</b>
+        <span>مسجّل لدى وزارة الموارد البشرية والتنمية الاجتماعية في مهنة «الصياغة والمراجعة اللغوية».</span>
+        <small>رمز الوثيقة: FL-977448522</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block writings">
+  <div class="wrap">
+    <h2>من كتاباتي</h2>
+    <p class="sub">اقرأ بعض مقالاتي لتعرف أسلوبي قبل أن ترسل لي.</p>
+    <a class="btn ghost" href="https://x.com/gmdi22" target="_blank" rel="noopener">مقالاتي على منصة X</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>أحمد بن سالم · <a href="https://ahmedchoices.com">اختيارات أحمد</a></p>
+  </div>
+</footer>
+
+<script>
+var WHATSAPP = "966504611134"; // رقم واتساب بالصيغة الدولية بدون +
+var MAX_SECONDS = 300;         // أقصى مدة للتسجيل: خمس دقائق
+
+var micBtn = document.getElementById('micBtn'),
+    timerEl = document.getElementById('timer'),
+    micLabel = document.getElementById('micLabel'),
+    review = document.getElementById('review'),
+    player = document.getElementById('player'),
+    redo = document.getElementById('redo'),
+    sendBtn = document.getElementById('sendBtn'),
+    sendNote = document.getElementById('sendNote'),
+    micErr = document.getElementById('micErr'),
+    fallbackMsg = document.getElementById('fallbackMsg');
+
+var recorder = null, chunks = [], stream = null, tick = null, secs = 0, audioBlob = null, ext = 'webm';
+
+function fmt(s){ var m = Math.floor(s/60), r = s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
+function show(el, on){ el.classList.toggle('hidden', !on); }
+
+function pickType(){
+  var types = ['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
+  if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+  for (var i=0;i<types.length;i++){ if (MediaRecorder.isTypeSupported(types[i])) return types[i]; }
+  return '';
+}
+
+function startRec(){
+  show(micErr,false); show(fallbackMsg,false);
+  if (!navigator.mediaDevices || !window.MediaRecorder){
+    micErr.textContent = 'متصفحك لا يدعم التسجيل من الصفحة. استخدم رابط واتساب في الأسفل وأرسل رسالتك الصوتية مباشرة.';
+    show(micErr,true); return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+    stream = s; chunks = [];
+    var type = pickType();
+    recorder = type ? new MediaRecorder(s,{mimeType:type}) : new MediaRecorder(s);
+    var mt = recorder.mimeType || type || 'audio/webm';
+    ext = mt.indexOf('mp4')>-1 ? 'm4a' : (mt.indexOf('ogg')>-1 ? 'ogg' : 'webm');
+    recorder.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+    recorder.onstop = function(){
+      audioBlob = new Blob(chunks,{type: mt.split(';')[0]});
+      player.src = URL.createObjectURL(audioBlob);
+      show(review,true);
+      sendBtn.disabled = false;
+      sendNote.textContent = 'استمع لتسجيلك، ثم املأ البيانات واضغط «أرسل رسالتي».';
+      stream.getTracks().forEach(function(t){ t.stop(); });
+    };
+    recorder.start();
+    secs = 0; timerEl.textContent = fmt(0);
+    micBtn.classList.add('on'); micBtn.setAttribute('aria-label','أوقف التسجيل');
+    micLabel.textContent = 'جارٍ التسجيل… اضغط للإيقاف';
+    tick = setInterval(function(){
+      secs++; timerEl.textContent = fmt(secs);
+      if (secs >= MAX_SECONDS) stopRec();
+    },1000);
+  }).catch(function(){
+    micErr.textContent = 'لم أتمكن من الوصول إلى الميكروفون. اسمح للصفحة باستخدامه من إعدادات المتصفح، أو أرسل رسالتك عبر واتساب مباشرة.';
+    show(micErr,true);
+  });
+}
+
+function stopRec(){
+  clearInterval(tick);
+  if (recorder && recorder.state !== 'inactive') recorder.stop();
+  micBtn.classList.remove('on'); micBtn.setAttribute('aria-label','ابدأ التسجيل');
+  micLabel.textContent = 'تم التسجيل ✓';
+}
+
+micBtn.addEventListener('click', function(){
+  if (recorder && recorder.state === 'recording') stopRec(); else startRec();
+});
+
+redo.addEventListener('click', function(){
+  audioBlob = null; player.removeAttribute('src'); show(review,false);
+  sendBtn.disabled = true; timerEl.textContent = '00:00';
+  micLabel.textContent = 'اضغط لتبدأ التسجيل';
+  sendNote.textContent = 'سجّل رسالتك أولاً، ثم اضغط «أرسل رسالتي» واختر واتساب.';
+});
+
+function summary(){
+  var name = document.getElementById('name').value.trim() || 'بدون اسم';
+  var kind = (document.querySelector('input[name=kind]:checked')||{}).value || '';
+  var pub = document.getElementById('pub').value;
+  var note = document.getElementById('note').value.trim();
+  var t = 'السلام عليكم أستاذ أحمد،\nطلب جديد من صفحة «قل ما في نفسك»:\n'
+        + '• الاسم: ' + name + '\n'
+        + '• المطلوب: ' + kind + '\n'
+        + '• النشر: ' + pub;
+  if (note) t += '\n• ملاحظة: ' + note;
+  return t;
+}
+
+sendBtn.addEventListener('click', function(){
+  if (!audioBlob) return;
+  var text = summary();
+  var file = new File([audioBlob], 'رسالة-صوتية.' + ext, {type: audioBlob.type});
+  if (navigator.canShare && navigator.canShare({files:[file]})){
+    // بعض نسخ واتساب تتجاهل النص المرافق للملف، فننسخه احتياطاً
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function(){});
+    navigator.share({files:[file], text:text}).then(function(){
+      fallbackMsg.innerHTML = 'شكراً لك! إن لم تظهر بيانات طلبك مع التسجيل في واتساب، فقد نسختها لك: <b>الصقها في المحادثة.</b>';
+      show(fallbackMsg,true);
+    }).catch(function(){});
+    return;
+  }
+  // البديل في الكمبيوتر: تنزيل التسجيل ثم فتح واتساب بالنص الجاهز
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(audioBlob); a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text + '\n(التسجيل مرفق)'), '_blank');
+  fallbackMsg.innerHTML = 'نُزِّل تسجيلك على جهازك باسم «' + file.name + '»، وفُتحت محادثة واتساب وفيها بيانات طلبك. <b>أرفق ملف التسجيل في المحادثة ثم أرسل.</b>';
+  show(fallbackMsg,true);
+});
+
+document.getElementById('waDirect').addEventListener('click', function(e){
+  e.preventDefault();
+  window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('السلام عليكم أستاذ أحمد، أريد خدمة «قل ما في نفسك»، وسأرسل لك رسالتي الصوتية الآن.'), '_blank');
+});
+</script>
+</body>
+</html>
