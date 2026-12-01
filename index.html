@@ -249,6 +249,25 @@ button{font:inherit;color:inherit}
 .rev-sum summary::after{content:" ▾"}
 .rev-sum[open] summary::after{content:" ▴"}
 #waSend{width:100%;max-width:440px;min-height:64px;font-size:21px}
+
+.up{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:14px}
+.up-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.up-row b{flex:1}
+#upPct{font-family:var(--display);font-weight:600;color:var(--teal)}
+.up .track i{width:0}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--teal-w);border-top-color:var(--teal);animation:sp 1s linear infinite;flex:none}
+.up.ok .spin{animation:none;border-color:var(--wa);background:var(--wa)}
+@keyframes sp{to{transform:rotate(360deg)}}
+#waUp{width:100%;max-width:440px;min-height:64px;font-size:21px}
+
+.ideas{margin-top:20px;text-align:start;background:var(--paper);border-radius:20px;padding:16px 18px}
+.ideas-h{display:block;font-family:var(--display);font-size:19px;color:var(--sand);margin-bottom:8px;text-align:center}
+.ideas ol,.ideas-mini{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:q}
+.ideas li,.ideas-mini li{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 14px;padding-inline-start:44px;font-size:17px;line-height:1.7;transition:border-color .3s,background .3s}
+.ideas li::before,.ideas-mini li::before{counter-increment:q;content:counter(q,arabic-indic);position:absolute;inset-inline-start:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--sand-w);color:var(--sand);display:grid;place-items:center;font-size:14px;font-weight:700}
+.ideas li.now{border-color:var(--teal);background:var(--teal-w)}
+.ideas-f{font-size:15px;color:var(--soft);margin:10px 0 0;text-align:center}
+.say .ideas-mini{margin-top:8px;text-align:start}
 </style>
 </head>
 <body>
@@ -274,7 +293,7 @@ button{font:inherit;color:inherit}
   <section class="screen welcome active" data-s="0">
     <span class="eyebrow">✍️ خدمة الصياغة الأدبية</span>
     <h1>في نفسك كلام<br>لا تجد له <span class="hand">عبارة</span>؟</h1>
-    <p class="lead">تكلّم كما تتكلم مع صديق، وأعيد كلامك إليك مقالاً يشبهك، أو صورة تحمل كلماتك، أو الاثنين معاً.</p>
+    <p class="lead">حدّثني بما في صدرك كما تحدّث صديقاً، فأنسجه لك مقالاً ينطق بلسانك، أو أصوغه عبارةً في صورة، أو أجمع لك بينهما.</p>
     <figure class="paint"><img src="assets/window-800.jpg" srcset="assets/window-800.jpg 800w, assets/window-1600.jpg 1600w" sizes="(min-width:600px) 480px, 92vw" width="800" height="447" alt="لوحة مائية: نافذة خشبية سروية فيروزية منقوشة، مفتوحة على حديقة وجبل"></figure>
     <button class="btn main" type="button" data-go="1">ابدأ الآن</button>
     <p class="minor" style="margin-top:8px">لن يستغرق الأمر أكثر من دقيقتين</p>
@@ -323,8 +342,32 @@ button{font:inherit;color:inherit}
     <div class="actions"><span></span><button class="btn main" type="button" id="kindNext" data-go="3" disabled>التالي</button></div>
   </section>
 
-  <!-- 3: البيانات -->
+  <!-- 3: التسجيل -->
   <section class="screen" data-s="3">
+    <h2 class="q">والآن، قل ما في نفسك</h2>
+    <p class="hint">بلهجتك وبعفويتك، ولا تهتم بترتيب الكلام. حتى خمس دقائق.</p>
+    <div class="rec">
+      <button class="mic" id="micBtn" type="button" aria-label="ابدأ التسجيل">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></svg>
+      </button>
+      <div class="timer" id="timer">00:00</div>
+      <div class="mic-label" id="micLabel">اضغط الميكروفون وابدأ الكلام</div>
+      <div class="ideas" id="prompts"><b class="ideas-h">✨ أسئلة تفتح لك باب الكلام</b><ol id="qList"></ol><p class="ideas-f">لا يلزمك أن تجيب عنها كلها، خذ منها ما يفتح لك الحديث.</p></div>
+      <div class="review hidden" id="review">
+        <audio id="player" controls></audio>
+        <div class="row"><button class="btn ghost" type="button" id="redo">↻ أعد التسجيل</button></div>
+      </div>
+      <div class="msg hidden" id="micErr"></div>
+    </div>
+    <div class="grow"></div>
+    <div class="actions">
+      <button class="link" type="button" id="skipRec">أفضّل التسجيل في واتساب</button>
+      <button class="btn main" type="button" id="recNext" data-go="4" disabled>التالي</button>
+    </div>
+  </section>
+
+  <!-- 4: البيانات -->
+  <section class="screen" data-s="4">
     <h2 class="q">لمسات أخيرة</h2>
     <p class="hint">حتى أعرف كيف أناديك، وكيف تحب أن يكون النص.</p>
     <div class="field">
@@ -348,10 +391,20 @@ button{font:inherit;color:inherit}
     <div class="actions"><span></span><button class="btn main" type="button" id="detailsNext">التالي</button></div>
   </section>
 
-  <!-- 4: الإرسال -->
-  <section class="screen" data-s="4">
+  <!-- 5: الإرسال -->
+  <section class="screen" data-s="5">
     <h2 class="q">بقيت خطوة واحدة</h2>
-    <p class="hint">تُرسل لي رسالتك الصوتية من واتساب، كما تفعل مع أصدقائك تماماً.</p>
+    <p class="hint" id="sendHint">تُرسل لي رسالتك الصوتية من واتساب، كما تفعل مع أصدقائك تماماً.</p>
+    <div id="upMode" class="hidden">
+      <div class="up" id="upBox">
+        <div class="up-row"><span class="spin" id="upSpin"></span><b id="upText">جارٍ رفع تسجيلك…</b><span id="upPct"></span></div>
+        <div class="track"><i id="upBar"></i></div>
+      </div>
+      <div class="msg hidden" id="upErr"></div>
+      <div class="send-wrap"><a class="btn wa off" id="waUp" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>أرسل طلبي وتسجيلي</a>
+      <p class="minor">يفتح واتساب ومعه بيانات طلبك ورابط تسجيلك في رسالة واحدة، فاضغط إرسال فقط.</p></div>
+    </div>
+    <div id="vnMode">
     <ol class="how-send">
       <li><span class="n">١</span><span><b>اضغط الزر الأخضر</b> فيفتح واتساب ومعه بيانات طلبك جاهزة، فاضغط إرسال.</span></li>
       <li><span class="n">٢</span><span><b>اضغط مطولاً على الميكروفون 🎙️</b> في المحادثة نفسها، وقل ما في نفسك بعفوية.</span></li>
@@ -362,7 +415,8 @@ button{font:inherit;color:inherit}
     </div>
     <div class="say">
       <b>ماذا أقول؟</b>
-      <div class="prompts"><span>لمن هذا الكلام؟</span><span>ماذا تشعر؟</span><span>ما الذي تريد أن يصل؟</span><span>موقف أو ذكرى لا تُنسى</span></div>
+      <ol class="ideas-mini" id="qList2"></ol>
+    </div>
     </div>
     <details class="rev-sum"><summary>راجع بيانات طلبك</summary><div class="sum" id="sum"></div></details>
     <div class="perks">
@@ -371,8 +425,8 @@ button{font:inherit;color:inherit}
     </div>
   </section>
 
-  <!-- 5: الختام -->
-  <section class="screen done" data-s="5">
+  <!-- 6: الختام -->
+  <section class="screen done" data-s="6">
     <div class="done-art"><img src="assets/window-800.jpg" width="800" height="447" alt="" loading="lazy"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></div>
     <h2 class="q" id="thanks">شكراً لك</h2>
         <p class="hint" style="margin-top:14px">ما الذي سيحدث الآن؟</p>
@@ -422,21 +476,43 @@ button{font:inherit;color:inherit}
 
 <script>
 {
-const WHATSAPP = "966504611134"; // رقم واتساب بالصيغة الدولية بدون +
-const STEPS = 4;
+/* ===== الإعدادات ===== */
+const WHATSAPP   = "966504611134"; // رقم واتساب بالصيغة الدولية بدون +
+const UPLOAD_URL = "";             // رابط Google Apps Script بعد نشره (ينتهي بـ /exec)
+const UPLOAD_KEY = "qmfn-2026";    // نفس الكلمة المكتوبة في كود Apps Script
+const MAX_SECONDS = 300;           // أقصى مدة للتسجيل: خمس دقائق
+const STEPS = 5;
 const OCCASIONS = [
   ['💌','رسالة إلى أمّ أو أب'],['🤝','وداع زميل متقاعد'],['🎓','تهنئة بتخرّج'],
   ['📚','شكر لمعلّم'],['🕊️','اعتذار صادق'],['🤲','رثاء عزيز'],
   ['🏡','حنين إلى مكان'],['💍','كلمة في زواج'],['💭','خاطرة تشغلني']
 ];
 const AR = '٠١٢٣٤٥٦٧٨٩';
+const QUESTIONS = {
+  'رسالة إلى أمّ أو أب': ['ما أول صورة تخطر لك حين تذكره؟','موقف منه لا يغيب عن بالك مهما طال الزمن؟','ما الذي لم تقله له بعد؟','ماذا علّمك دون أن يقصد؟','بمَ تدعو له من قلبك؟'],
+  'وداع زميل متقاعد': ['كيف كان أول لقاء بينكما؟','ما الصفة التي يعرفه بها الجميع؟','موقف جمعكما لا يُنسى؟','ما الذي سيفتقده المكان بعد رحيله؟','ماذا تتمنى له في أيامه القادمة؟'],
+  'تهنئة بتخرّج': ['ما الذي تعرفه عن تعبه في هذا الطريق؟','لحظة شهدتها من رحلته وأنت تراه يكبر؟','ماذا يعني لك نجاحه؟','ما الذي تتمناه له بعد اليوم؟'],
+  'شكر لمعلّم': ['ما الدرس الذي بقي معك من سنين؟','كيف غيّر نظرتك إلى شيء ما؟','موقف منه ما زلت تذكره؟','ماذا صرت اليوم بفضله؟'],
+  'اعتذار صادق': ['ما الذي حدث كما تراه أنت؟','ما الذي تندم عليه تحديداً؟','ماذا تعني لك هذه العلاقة؟','ماذا تريد أن يتغير بعد اليوم؟'],
+  'رثاء عزيز': ['كيف كان حضوره في حياتك؟','عادة صغيرة له لا تنساها؟','كلمة قالها وبقيت فيك؟','ما الذي تفتقده فيه أكثر من غيره؟','بمَ تدعو له؟'],
+  'حنين إلى مكان': ['ما أول ما تراه حين تغمض عينيك هناك؟','رائحة أو صوت يعيدك إليه في لحظة؟','من كان معك فيه؟','ما الذي تغيّر فيه، وما الذي تغيّر فيك؟'],
+  'كلمة في زواج': ['ما الذي تعرفه عن العروسين أو أحدهما؟','موقف يكشف طيب معدنهما؟','ماذا تتمنى لبيتهما الجديد؟','نصيحة تحب أن تهديها لهما؟'],
+  'خاطرة تشغلني': ['ما الفكرة التي لا تفارقك هذه الأيام؟','متى بدأت تشغلك، وما الذي أثارها؟','ماذا تقول لنفسك حين تخلو بها؟','ماذا تتمنى أن يفهمه من يقرأ؟'],
+  '': ['لمن هذا الكلام؟','ماذا تشعر الآن، وما سببه؟','موقف أو ذكرى لا تُنسى؟','ما الذي تريد أن يصل إلى قارئك؟']
+};
+function renderQuestions(){
+  const list = (QUESTIONS[state.occasion] || QUESTIONS['']).map(q => '<li>'+q+'</li>').join('');
+  $('qList').innerHTML = list; $('qList2').innerHTML = list;
+}
 
 const $ = id => document.getElementById(id);
 const show = (el,on) => el.classList.toggle('hidden', !on);
 const screens = [...document.querySelectorAll('.screen')];
-const state = { step:0, occasion:'', kind:'', pub:'باسمي أنا، وأنشره بنفسي' };
+const state = { step:0, occasion:'', kind:'', pub:'باسمي أنا، وأنشره بنفسي', blob:null, ext:'webm', file:null, link:'', skipRec:false };
+const canRecord = !!(UPLOAD_URL && navigator.mediaDevices && window.MediaRecorder);
 
 function go(n){
+  if (n === 3 && !canRecord) n = (state.step > 3) ? 2 : 4;   // بلا رفع: التسجيل يكون في واتساب
   const back = n < state.step;
   state.step = n;
   screens.forEach(s => {
@@ -447,10 +523,12 @@ function go(n){
   const inFlow = n >= 1 && n <= STEPS;
   $('progress').classList.toggle('hidden', !inFlow);
   if (inFlow){
-    $('bar').style.width = (n/STEPS*100) + '%';
-    $('count').textContent = 'الخطوة ' + AR[n] + ' من ' + AR[STEPS];
+    const total = canRecord ? STEPS : STEPS - 1, pos = (!canRecord && n > 3) ? n - 1 : n;
+    $('bar').style.width = (pos/total*100) + '%';
+    $('count').textContent = 'الخطوة ' + AR[pos] + ' من ' + AR[total];
   }
-  if (n === 4) buildSend();
+  if (n === 3 || n === 5) renderQuestions();
+  if (n === 5) buildSend();
   window.scrollTo({top:0, behavior:'smooth'});
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
@@ -477,17 +555,112 @@ function single(groupId, key, onPick){
 single('kinds', 'kind', () => { $('kindNext').disabled = false; setTimeout(() => go(3), 320); });
 single('pubs', 'pub');
 
-/* البيانات */
+/* ===== التسجيل ===== */
+let recorder=null, chunks=[], stream=null, tick=null, secs=0;
+const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+function pickType(){
+  const types=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
+  if (!MediaRecorder.isTypeSupported) return '';
+  return types.find(t => MediaRecorder.isTypeSupported(t)) || '';
+}
+function startRec(){
+  show($('micErr'), false);
+  navigator.mediaDevices.getUserMedia({audio:true}).then(s => {
+    stream = s; chunks = [];
+    const type = pickType();
+    recorder = type ? new MediaRecorder(s,{mimeType:type}) : new MediaRecorder(s);
+    const mt = recorder.mimeType || type || 'audio/webm';
+    state.ext = mt.includes('mp4') ? 'm4a' : (mt.includes('ogg') ? 'ogg' : 'webm');
+    recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    recorder.onstop = () => {
+      state.blob = new Blob(chunks,{type:mt.split(';')[0]});
+      $('player').src = URL.createObjectURL(state.blob);
+      show($('review'), true); show($('prompts'), false);
+      document.querySelectorAll('#qList li').forEach(li => li.classList.remove('now'));
+      $('recNext').disabled = false;
+      stream.getTracks().forEach(t => t.stop());
+      state.file = null; state.link = '';
+      prepareFile();
+    };
+    recorder.start();
+    secs = 0; $('timer').textContent = fmt(0);
+    $('micBtn').classList.add('on'); $('micBtn').setAttribute('aria-label','أوقف التسجيل');
+    $('micLabel').textContent = 'أسمعك… اضغط للإيقاف';
+    const qs = () => [...document.querySelectorAll('#qList li')];
+    qs().forEach((li,i) => li.classList.toggle('now', i === 0));
+    tick = setInterval(() => {
+      secs++; $('timer').textContent = fmt(secs);
+      const items = qs(); if (items.length) items.forEach((li,i) => li.classList.toggle('now', i === Math.floor(secs/25) % items.length));
+      if (secs >= MAX_SECONDS) stopRec();
+    }, 1000);
+  }).catch(() => {
+    $('micErr').textContent = 'لم أتمكن من الوصول إلى الميكروفون. اسمح للصفحة باستخدامه من إعدادات المتصفح، أو اختر «أفضّل التسجيل في واتساب».';
+    show($('micErr'), true);
+  });
+}
+function stopRec(){
+  clearInterval(tick);
+  if (recorder && recorder.state !== 'inactive') recorder.stop();
+  $('micBtn').classList.remove('on'); $('micBtn').setAttribute('aria-label','ابدأ التسجيل');
+  $('micLabel').textContent = 'تم التسجيل ✓ استمع إليه ثم اضغط «التالي»';
+}
+$('micBtn').addEventListener('click', () => (recorder && recorder.state === 'recording') ? stopRec() : startRec());
+function resetRec(){
+  state.blob = null; state.file = null; state.link = '';
+  $('player').removeAttribute('src');
+  show($('review'), false); show($('prompts'), true);
+  $('recNext').disabled = true; $('timer').textContent = '00:00';
+  $('micLabel').textContent = 'اضغط الميكروفون وابدأ الكلام';
+}
+$('redo').addEventListener('click', resetRec);
+$('recNext').addEventListener('click', () => { state.skipRec = false; });
+$('skipRec').addEventListener('click', () => { state.skipRec = true; go(4); });
+
+/* تحويل التسجيل إلى صيغة تعمل على كل الأجهزة (m4a كما هو، أو WAV) */
+function wavFrom(samples, rate){
+  const buf = new ArrayBuffer(44 + samples.length*2), v = new DataView(buf);
+  const w = (o,t) => { for (let i=0;i<t.length;i++) v.setUint8(o+i, t.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4,36+samples.length*2,true); w(8,'WAVE'); w(12,'fmt ');
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,rate,true);
+  v.setUint32(28,rate*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,samples.length*2,true);
+  for (let i=0;i<samples.length;i++) v.setInt16(44+i*2, samples[i], true);
+  return new Blob([buf],{type:'audio/wav'});
+}
+let preparing = null;
+function prepareFile(){
+  preparing = (async () => {
+    if (state.ext === 'm4a') return { blob: state.blob, type:'audio/mp4', ext:'m4a' };
+    try{
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const audio = await ctx.decodeAudioData(await state.blob.arrayBuffer());
+      const ch0 = audio.getChannelData(0), ch1 = audio.numberOfChannels > 1 ? audio.getChannelData(1) : null;
+      const ratio = audio.sampleRate / 16000, n = Math.floor(ch0.length / ratio), pcm = new Int16Array(n);
+      for (let i=0;i<n;i++){
+        const k = Math.floor(i*ratio);
+        let x = ch1 ? (ch0[k]+ch1[k])/2 : ch0[k];
+        x = Math.max(-1, Math.min(1, x));
+        pcm[i] = x < 0 ? x*0x8000 : x*0x7FFF;
+      }
+      if (ctx.close) ctx.close();
+      return { blob: wavFrom(pcm, 16000), type:'audio/wav', ext:'wav' };
+    } catch(e){
+      return { blob: state.blob, type: state.blob.type || 'audio/webm', ext: state.ext };
+    }
+  })();
+  preparing.then(f => { state.file = f; });
+}
+
+/* ===== البيانات ===== */
 $('detailsNext').addEventListener('click', () => {
   if (!$('name').value.trim()){ show($('nameErr'), true); $('name').focus(); return; }
-  show($('nameErr'), false); go(4);
+  show($('nameErr'), false); go(5);
 });
 $('name').addEventListener('input', () => show($('nameErr'), false));
 $('name').addEventListener('keydown', e => { if (e.key === 'Enter') $('detailsNext').click(); });
 
-/* الإرسال */
+/* ===== الإرسال ===== */
 function esc(t){ return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function message(){
+function details(){
   let t = 'السلام عليكم أستاذ أحمد،\nطلب جديد من صفحة «قل ما في نفسك»:\n'
         + '• الاسم: ' + $('name').value.trim() + '\n'
         + '• المناسبة: ' + (state.occasion || 'لم تُحدَّد') + '\n'
@@ -495,36 +668,95 @@ function message(){
         + '• النشر: ' + state.pub;
   const note = $('note').value.trim();
   if (note) t += '\n• ملاحظة: ' + note;
-  return t + '\n\n🎙️ رسالتي الصوتية تصلك الآن.';
+  return t;
 }
+const waLink = text => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+
 function buildSend(){
   const rows = [
     ['المناسبة', state.occasion || 'لم تُحدَّد', 1],
     ['المطلوب', state.kind || 'لم يُحدَّد', 2],
-    ['الاسم', $('name').value.trim(), 3],
-    ['النشر', state.pub, 3]
+    ['الاسم', $('name').value.trim(), 4],
+    ['النشر', state.pub, 4]
   ];
   const note = $('note').value.trim();
-  if (note) rows.push(['ملاحظة', note, 3]);
+  if (note) rows.push(['ملاحظة', note, 4]);
+  if (canRecord && state.blob && !state.skipRec) rows.push(['التسجيل', '✓ جاهز ('+fmt(secs)+')', 3]);
   $('sum').innerHTML = rows.map(r =>
     '<div class="r"><span class="k">'+r[0]+'</span><span class="v">'+esc(r[1])+'</span><button class="ed" type="button" data-to="'+r[2]+'">تعديل</button></div>'
   ).join('');
   $('sum').querySelectorAll('.ed').forEach(b => b.addEventListener('click', () => go(+b.dataset.to)));
-  $('waSend').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(message());
+
+  const upload = canRecord && state.blob && !state.skipRec;
+  show($('upMode'), upload); show($('vnMode'), !upload);
+  $('sendHint').textContent = upload
+    ? 'أرفع تسجيلك الآن، ثم ترسل لي كل شيء في رسالة واحدة.'
+    : 'تُرسل لي رسالتك الصوتية من واتساب، كما تفعل مع أصدقائك تماماً.';
+  $('waSend').href = waLink(details() + '\n\n🎙️ رسالتي الصوتية تصلك الآن.');
+  if (upload) startUpload();
 }
-$('waSend').addEventListener('click', () => {
+
+let uploadingFor = null;
+function setUp(pct, text, done){
+  $('upBar').style.width = pct + '%';
+  $('upPct').textContent = done ? '' : String(Math.round(pct)).replace(/\d/g, d => AR[d]) + '٪';
+  $('upText').textContent = text;
+  $('upBox').classList.toggle('ok', !!done);
+}
+async function startUpload(){
+  const blob = state.blob;
+  if (state.link && uploadingFor === blob){ readyToSend(); return; }
+  if (uploadingFor === blob) return;            // الرفع جارٍ أصلاً
+  uploadingFor = blob;
+  show($('upErr'), false);
+  $('waUp').classList.add('off');
+  setUp(3, 'جارٍ تجهيز تسجيلك…');
+  const f = state.file || await preparing;
+  const b64 = await new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(f.blob); });
+  setUp(8, 'جارٍ رفع تسجيلك…');
+  const body = JSON.stringify({ key: UPLOAD_KEY, name: $('name').value.trim(), type: f.type, ext: f.ext, info: details(), data: b64 });
+  // طلب «بسيط» (نص عادي) حتى لا يطلب المتصفح إذناً مسبقاً لا يجيب عنه Google Apps Script
+  let pct = 8;
+  const fake = setInterval(() => { pct += (92 - pct) * 0.08; setUp(pct, 'جارٍ رفع تسجيلك…'); }, 400);
+  let r = null;
+  try{
+    const res = await fetch(UPLOAD_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body });
+    r = await res.json();
+  } catch(e){ r = null; }
+  clearInterval(fake);
+  if (uploadingFor !== blob) return;
+  if (r && r.ok && r.url){ state.link = r.url; readyToSend(); }
+  else uploadFailed();
+}
+function readyToSend(){
+  setUp(100, 'تسجيلك جاهز ✓', true);
+  $('waUp').href = waLink(details() + '\n\n🎧 تسجيلي الصوتي:\n' + state.link);
+  $('waUp').classList.remove('off');
+}
+function uploadFailed(){
+  uploadingFor = null;
+  setUp(0, 'تعذّر رفع التسجيل', false);
+  $('upErr').innerHTML = 'تعذّر رفع التسجيل، وقد يكون الاتصال ضعيفاً. <button class="link" type="button" id="retryUp">حاول مرة أخرى</button> أو <button class="link" type="button" id="toVn">سجّل رسالتك في واتساب</button>';
+  show($('upErr'), true);
+  $('retryUp').addEventListener('click', startUpload);
+  $('toVn').addEventListener('click', () => { state.skipRec = true; buildSend(); });
+}
+
+function finish(){
   $('thanks').textContent = 'شكراً لك يا ' + $('name').value.trim();
-  setTimeout(() => go(5), 1200);
-});
+  setTimeout(() => go(6), 1200);
+}
+$('waSend').addEventListener('click', finish);
+$('waUp').addEventListener('click', finish);
 
 $('restart').addEventListener('click', () => {
-  state.occasion=''; state.kind=''; markChips();
+  state.occasion=''; state.kind=''; state.skipRec=false; uploadingFor=null; markChips();
   document.querySelectorAll('#kinds .opt').forEach(b => b.setAttribute('aria-pressed','false'));
-  $('kindNext').disabled = true; $('note').value='';
+  $('kindNext').disabled = true; $('note').value=''; resetRec();
   go(0);
 });
 
-/* الدرج الجانبي */
+/* ===== الدرج الجانبي ===== */
 const drawer = $('drawer'), scrim = $('scrim');
 let lastFocus = null;
 function openDr(){
