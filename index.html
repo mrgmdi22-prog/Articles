@@ -430,6 +430,11 @@ button{font:inherit;color:inherit}
   <section class="screen" data-s="4">
     <h2 class="q">لمسات أخيرة</h2>
     <p class="hint">حتى أعرف كيف أناديك، وكيف تحب أن يكون النص.</p>
+    <div class="field hidden" id="whoField">
+      <label for="who" id="whoLabel">اسم الشخص</label>
+      <input id="who" type="text" maxlength="80">
+      <div class="hint-s">يجعل النص أقرب وأصدق.</div>
+    </div>
     <div class="field">
       <label for="name">اسمك كما تحب أن أخاطبك</label>
       <input id="name" type="text" autocomplete="given-name" placeholder="الاسم الذي أناديك به">
@@ -573,6 +578,34 @@ const OCCASIONS = [
   ['💭','خاطرة تشغلني']
 ];
 const OTHER = 'شيء آخر';
+// خانة الشخص المقصود: [العنوان، المثال] لكل مناسبة تخص شخصاً أو مكاناً
+const WHO = {
+  'رسالة إلى أمّ أو أب': ['اسم أمك أو أبيك، أو كيف تناديه','مثلاً: أمي الغالية، أبو محمد'],
+  'رسالة إلى شريك الحياة': ['اسم شريك حياتك، أو كيف تناديه','مثلاً: أم عبدالله'],
+  'تهنئة بمولود': ['اسم المولود ووالديه','مثلاً: سلمان، ابن خالد ونورة'],
+  'تهنئة بتخرّج': ['اسم الخرّيج، وتخصصه إن شئت','مثلاً: ريم، بكالوريوس تمريض'],
+  'رسالة إلى ابن أو ابنة': ['اسم ابنك أو ابنتك','مثلاً: فيصل'],
+  'شكر لمعلّم': ['اسم المعلّم أو المعلّمة','مثلاً: الأستاذ سعيد'],
+  'وداع زميل متقاعد': ['اسم الزميل المتقاعد، وعمله','مثلاً: الأستاذ علي، معلّم رياضيات ٣٠ عاماً'],
+  'كلمة في حفل أو تكريم': ['اسم المكرَّم أو الحفل','مثلاً: حفل تكريم المتفوقين'],
+  'اعتذار صادق': ['لمن الاعتذار؟ اسمه أو صلتك به','مثلاً: صديقي ماجد'],
+  'رثاء عزيز': ['اسم الفقيد، رحمه الله، وصلتك به','مثلاً: جدي عبدالرحمن'],
+  'حنين إلى مكان': ['اسم المكان','مثلاً: بيت جدي في القرية'],
+  'كلمة في زواج': ['اسما العروسين، أو صلتك بهما','مثلاً: زواج أخي سعد'],
+};
+function setupWho(){
+  const w = WHO[state.occasion];
+  show($('whoField'), !!w);
+  if (w){ $('whoLabel').innerHTML = w[0] + ' <span class="opt-l">(اختياري)</span>'; $('who').placeholder = w[1]; }
+  else $('who').value = '';
+}
+const WHO_SHORT = {
+  'رسالة إلى أمّ أو أب':'المُهدى إليه','رسالة إلى شريك الحياة':'شريك الحياة','تهنئة بمولود':'المولود',
+  'تهنئة بتخرّج':'الخرّيج','رسالة إلى ابن أو ابنة':'الابن/الابنة','شكر لمعلّم':'المعلّم',
+  'وداع زميل متقاعد':'الزميل المتقاعد','كلمة في حفل أو تكريم':'المكرَّم/الحفل','اعتذار صادق':'المعتذَر إليه',
+  'رثاء عزيز':'الفقيد','حنين إلى مكان':'المكان','كلمة في زواج':'العروسان'
+};
+const whoTitle = () => WHO_SHORT[state.occasion] || 'الشخص';
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const QUESTIONS = {
   'رسالة إلى شريك الحياة': ['ما الذي شدّك إلى شريك حياتك أول مرة؟','لحظة شعرت فيها أنكما سند لبعضكما؟','ماذا تغيّر فيك منذ اجتمعتما؟','ما الذي لم تقله بعد؟','ماذا تتمنى لأيامكما القادمة؟'],
@@ -638,6 +671,7 @@ function go(n){
     $('bar').style.width = (pos/total*100) + '%';
     $('count').textContent = 'الخطوة ' + AR[pos] + ' من ' + AR[total];
   }
+  if (n === 4) setupWho();
   if (n === 3 || n === 5) renderQuestions();
   if (n === 5) buildSend();
   window.scrollTo({top:0, behavior:'smooth'});
@@ -792,6 +826,7 @@ function details(){
         + '• الاسم: ' + $('name').value.trim() + '\n'
         + ($('sign').value.trim() ? '• التوقيع على النص: ' + $('sign').value.trim() + '\n' : '')
         + '• المناسبة: ' + (occLabel() || 'لم تُحدَّد') + '\n'
+        + ($('who').value.trim() ? '• ' + whoTitle() + ': ' + $('who').value.trim() + '\n' : '')
         + '• المطلوب: ' + (state.kind || 'لم يُحدَّد') + '\n'
         + '• النشر: ' + state.pub;
   const note = $('note').value.trim();
@@ -803,6 +838,7 @@ const waLink = text => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURICompone
 function buildSend(){
   const rows = [
     ['المناسبة', occLabel() || 'لم تُحدَّد', 1],
+    ...($('who').value.trim() ? [[whoTitle(), $('who').value.trim(), 4]] : []),
     ['المطلوب', state.kind || 'لم يُحدَّد', 2],
     ['الاسم', $('name').value.trim(), 4],
     ...($('sign').value.trim() ? [['التوقيع', $('sign').value.trim(), 4]] : []),
@@ -893,7 +929,7 @@ $('agree').addEventListener('change', () => {
 $('waUp').addEventListener('click', finish);
 
 $('restart').addEventListener('click', () => {
-  state.occasion=''; state.kind=''; state.skipRec=false; uploadingFor=null; markChips(); show($('otherBox'), false); $('otherText').value='';
+  state.occasion=''; state.kind=''; state.skipRec=false; uploadingFor=null; markChips(); show($('otherBox'), false); $('otherText').value=''; $('who').value='';
   document.querySelectorAll('#kinds .opt').forEach(b => b.setAttribute('aria-pressed','false'));
   $('kindNext').disabled = true; $('note').value=''; $('sign').value=''; resetRec();
   state.pub = 'باسمي أنا، وأنشره بنفسي';
