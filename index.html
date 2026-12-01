@@ -97,7 +97,9 @@ button{font:inherit;color:inherit}
 .trust i{width:22px;height:22px;border-radius:50%;background:var(--teal-w);color:var(--teal);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
 .minor{margin-top:14px;font-size:16px;color:var(--soft)}
 
-.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chips .chip.other,.chips .chip:nth-last-child(2):nth-child(odd){grid-column:1/-1}
+.chip.other{border-style:dashed}
 @media(max-width:560px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chip{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 10px;cursor:pointer;font-size:17px;font-weight:600;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;transition:border-color .12s,background .12s;line-height:1.5}
 .chip span{font-size:26px;line-height:1}
@@ -224,7 +226,6 @@ button{font:inherit;color:inherit}
   .opt .ico{width:48px;height:48px;border-radius:14px}
   .opt .ico svg{width:26px;height:26px}
   .opt b{font-size:19px}
-  .chips .chip:last-child{grid-column:1/-1}
   .sum .r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 16px}
   .sum .k{width:auto;grid-column:1;grid-row:1}
   .sum .ed{grid-column:2;grid-row:1}
@@ -303,6 +304,12 @@ button{font:inherit;color:inherit}
 .agree-hint{font-size:15px;color:var(--sand);margin:0 0 8px;text-align:center}
 .opt-l{font-weight:500;color:var(--soft);font-size:16px}
 .hint-s{font-size:15px;color:var(--soft);margin-top:6px}
+.other-box{margin-top:14px;background:#fff;border:2px solid var(--sand);border-radius:20px;padding:16px}
+.other-box label{display:block;font-weight:600;font-size:18px;margin-bottom:8px}
+.other-box input{width:100%;font:inherit;font-size:19px;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:12px}
+.other-box input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-w)}
+.other-box .err{color:var(--rec);font-size:16px;margin:-6px 0 10px}
+.other-box .btn{width:100%}
 </style>
 </head>
 <body>
@@ -346,6 +353,12 @@ button{font:inherit;color:inherit}
     <h2 class="q">ما المناسبة؟</h2>
     <p class="hint">اختر الأقرب إلى ما في نفسك، أو تخطَّ هذه الخطوة.</p>
     <div class="chips" id="chips"></div>
+    <div class="other-box hidden" id="otherBox">
+      <label for="otherText">اكتب موضوعك بكلمات قليلة</label>
+      <input id="otherText" type="text" maxlength="80" placeholder="مثلاً: رسالة إلى صديق قديم انقطعت عنه">
+      <div class="err hidden" id="otherErr">اكتب موضوعك ولو بكلمتين.</div>
+      <button class="btn main" type="button" id="otherNext">التالي</button>
+    </div>
     <div class="grow"></div>
     <div class="actions">
       <button class="link" type="button" data-skip="2">تخطَّ هذه الخطوة</button>
@@ -541,12 +554,21 @@ const UPLOAD_KEY = "qmfn-2026";    // نفس الكلمة المكتوبة في 
 const MAX_SECONDS = 300;           // أقصى مدة للتسجيل: خمس دقائق
 const STEPS = 5;
 const OCCASIONS = [
-  ['💌','رسالة إلى أمّ أو أب'],['🤝','وداع زميل متقاعد'],['🎓','تهنئة بتخرّج'],
-  ['📚','شكر لمعلّم'],['🕊️','اعتذار صادق'],['🤲','رثاء عزيز'],
-  ['🏡','حنين إلى مكان'],['💍','كلمة في زواج'],['💭','خاطرة تشغلني']
+  ['💌','رسالة إلى أمّ أو أب'],['💞','رسالة إلى شريك الحياة'],
+  ['👶','تهنئة بمولود'],['🎓','تهنئة بتخرّج'],
+  ['🌱','رسالة إلى ابن أو ابنة'],['📚','شكر لمعلّم'],
+  ['🤝','وداع زميل متقاعد'],['🎤','كلمة في حفل أو تكريم'],
+  ['🕊️','اعتذار صادق'],['🤲','رثاء عزيز'],
+  ['🏡','حنين إلى مكان'],['💍','كلمة في زواج'],
+  ['💭','خاطرة تشغلني']
 ];
+const OTHER = 'شيء آخر';
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const QUESTIONS = {
+  'رسالة إلى شريك الحياة': ['ما الذي شدّك إلى شريك حياتك أول مرة؟','لحظة شعرت فيها أنكما سند لبعضكما؟','ماذا تغيّر فيك منذ اجتمعتما؟','ما الذي لم تقله بعد؟','ماذا تتمنى لأيامكما القادمة؟'],
+  'تهنئة بمولود': ['ما صلتك بوالدَي المولود؟','ماذا تتمنى لهذا القادم الجديد؟','ذكرى أو موقف مع الأسرة يستحق أن يُذكر؟','دعاء تحب أن تهديه له؟'],
+  'رسالة إلى ابن أو ابنة': ['ما المناسبة التي تكتب فيها إليه؟','لحظة شعرت فيها بالفخر به؟','ما الذي تتمنى أن يحمله معه في الحياة؟','نصيحة تخشى ألا تقولها في وقتها؟','ماذا تريده أن يعرف عن حبك له؟'],
+  'كلمة في حفل أو تكريم': ['ما المناسبة، ومن الحاضرون؟','من المكرَّم، وما أبرز ما قدّمه؟','موقف أو إنجاز يلخّص قصته؟','ما الرسالة التي تريد أن يخرج بها الحاضرون؟','كم دقيقة مدة الكلمة تقريباً؟'],
   'رسالة إلى أمّ أو أب': ['ما أول صورة تخطر لك حين تذكره؟','موقف منه لا يغيب عن بالك مهما طال الزمن؟','ما الذي لم تقله له بعد؟','ماذا علّمك دون أن يقصد؟','بمَ تدعو له من قلبك؟'],
   'وداع زميل متقاعد': ['كيف كان أول لقاء بينكما؟','ما الصفة التي يعرفه بها الجميع؟','موقف جمعكما لا يُنسى؟','ما الذي سيفتقده المكان بعد رحيله؟','ماذا تتمنى له في أيامه القادمة؟'],
   'تهنئة بتخرّج': ['ما الذي تعرفه عن تعبه في هذا الطريق؟','لحظة شهدتها من رحلته وأنت تراه يكبر؟','ماذا يعني لك نجاحه؟','ما الذي تتمناه له بعد اليوم؟'],
@@ -560,6 +582,10 @@ const QUESTIONS = {
 };
 // الأسئلة نفسها بلسان المتكلم، تُرسل داخل رسالة واتساب لتبقى أمامه وهو يسجّل
 const QUESTIONS_ME = {
+  'رسالة إلى شريك الحياة': ['ما الذي شدّني إلى شريك حياتي أول مرة؟','لحظة شعرت فيها أننا سند لبعضنا؟','ماذا تغيّر فيّ منذ اجتمعنا؟','ما الذي لم أقله بعد؟','ماذا أتمنى لأيامنا القادمة؟'],
+  'تهنئة بمولود': ['ما صلتي بوالدَي المولود؟','ماذا أتمنى لهذا القادم الجديد؟','ذكرى أو موقف مع الأسرة يستحق أن يُذكر؟','دعاء أحب أن أهديه له؟'],
+  'رسالة إلى ابن أو ابنة': ['ما المناسبة التي أكتب فيها إليه؟','لحظة شعرت فيها بالفخر به؟','ما الذي أتمنى أن يحمله معه في الحياة؟','نصيحة أخشى ألا أقولها في وقتها؟','ماذا أريده أن يعرف عن حبي له؟'],
+  'كلمة في حفل أو تكريم': ['ما المناسبة، ومن الحاضرون؟','من المكرَّم، وما أبرز ما قدّمه؟','موقف أو إنجاز يلخّص قصته؟','ما الرسالة التي أريد أن يخرج بها الحاضرون؟','كم دقيقة مدة الكلمة تقريباً؟'],
   'رسالة إلى أمّ أو أب': ['ما أول صورة تخطر لي حين أذكره؟','موقف منه لا يغيب عن بالي مهما طال الزمن؟','ما الذي لم أقله له بعد؟','ماذا علّمني دون أن يقصد؟','بمَ أدعو له من قلبي؟'],
   'وداع زميل متقاعد': ['كيف كان أول لقاء بيننا؟','ما الصفة التي يعرفه بها الجميع؟','موقف جمعنا لا يُنسى؟','ما الذي سيفتقده المكان بعد رحيله؟','ماذا أتمنى له في أيامه القادمة؟'],
   'تهنئة بتخرّج': ['ما الذي أعرفه عن تعبه في هذا الطريق؟','لحظة شهدتها من رحلته وأنا أراه يكبر؟','ماذا يعني لي نجاحه؟','ما الذي أتمناه له بعد اليوم؟'],
@@ -572,11 +598,11 @@ const QUESTIONS_ME = {
   '': ['لمن هذا الكلام؟','ماذا أشعر الآن، وما سببه؟','موقف أو ذكرى لا تُنسى؟','ما الذي أريد أن يصل إلى القارئ؟']
 };
 function questionsText(){
-  const qs = QUESTIONS_ME[state.occasion] || QUESTIONS_ME[''];
+  const qs = QUESTIONS_ME[occKey()] || QUESTIONS_ME[''];
   return '💭 أسئلة تعينني على الكلام:\n' + qs.map((q,i) => AR[i+1] + '. ' + q).join('\n');
 }
 function renderQuestions(){
-  const list = (QUESTIONS[state.occasion] || QUESTIONS['']).map(q => '<li>'+q+'</li>').join('');
+  const list = (QUESTIONS[occKey()] || QUESTIONS['']).map(q => '<li>'+q+'</li>').join('');
   $('qList').innerHTML = list; $('qList2').innerHTML = list;
 }
 
@@ -607,16 +633,30 @@ function go(n){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
-document.querySelectorAll('[data-skip]').forEach(b => b.addEventListener('click', () => { state.occasion=''; markChips(); go(+b.dataset.skip); }));
+document.querySelectorAll('[data-skip]').forEach(b => b.addEventListener('click', () => { state.occasion=''; markChips(); show($('otherBox'), false); go(+b.dataset.skip); }));
 $('backBtn').addEventListener('click', () => go(Math.max(0, state.step - 1)));
 $('home').addEventListener('click', () => go(0));
 
 /* المناسبات */
-$('chips').innerHTML = OCCASIONS.map(o => '<button class="chip" type="button" aria-pressed="false" data-v="'+o[1]+'"><span>'+o[0]+'</span>'+o[1]+'</button>').join('');
+$('chips').innerHTML = OCCASIONS.map(o => '<button class="chip" type="button" aria-pressed="false" data-v="'+o[1]+'"><span>'+o[0]+'</span>'+o[1]+'</button>').join('')
+  + '<button class="chip other" type="button" aria-pressed="false" data-v="'+OTHER+'"><span>✏️</span>'+OTHER+'</button>';
 function markChips(){ document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.v === state.occasion))); }
 document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
-  state.occasion = c.dataset.v; markChips(); setTimeout(() => go(2), 280);
+  state.occasion = c.dataset.v; markChips();
+  const other = state.occasion === OTHER;
+  show($('otherBox'), other);
+  if (other){ $('otherText').focus(); return; }
+  setTimeout(() => go(2), 280);
 }));
+$('otherNext').addEventListener('click', () => {
+  if (!$('otherText').value.trim()){ show($('otherErr'), true); $('otherText').focus(); return; }
+  show($('otherErr'), false); go(2);
+});
+$('otherText').addEventListener('input', () => show($('otherErr'), false));
+$('otherText').addEventListener('keydown', e => { if (e.key === 'Enter') $('otherNext').click(); });
+// اسم المناسبة كما يُعرض ويُرسل
+const occLabel = () => state.occasion === OTHER ? ($('otherText').value.trim() || OTHER) : state.occasion;
+const occKey = () => state.occasion === OTHER ? '' : state.occasion;
 
 /* اختيار من مجموعة بطاقات */
 function single(groupId, key, onPick){
@@ -739,7 +779,7 @@ function details(){
   let t = 'السلام عليكم أستاذ أحمد،\nطلب جديد من صفحة «قل ما في نفسك»:\n'
         + '• الاسم: ' + $('name').value.trim() + '\n'
         + ($('sign').value.trim() ? '• التوقيع على المقال: ' + $('sign').value.trim() + '\n' : '')
-        + '• المناسبة: ' + (state.occasion || 'لم تُحدَّد') + '\n'
+        + '• المناسبة: ' + (occLabel() || 'لم تُحدَّد') + '\n'
         + '• المطلوب: ' + (state.kind || 'لم يُحدَّد') + '\n'
         + '• النشر: ' + state.pub;
   const note = $('note').value.trim();
@@ -750,7 +790,7 @@ const waLink = text => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURICompone
 
 function buildSend(){
   const rows = [
-    ['المناسبة', state.occasion || 'لم تُحدَّد', 1],
+    ['المناسبة', occLabel() || 'لم تُحدَّد', 1],
     ['المطلوب', state.kind || 'لم يُحدَّد', 2],
     ['الاسم', $('name').value.trim(), 4],
     ...($('sign').value.trim() ? [['التوقيع', $('sign').value.trim(), 4]] : []),
@@ -834,7 +874,7 @@ $('agree').addEventListener('change', () => {
 $('waUp').addEventListener('click', finish);
 
 $('restart').addEventListener('click', () => {
-  state.occasion=''; state.kind=''; state.skipRec=false; uploadingFor=null; markChips();
+  state.occasion=''; state.kind=''; state.skipRec=false; uploadingFor=null; markChips(); show($('otherBox'), false); $('otherText').value='';
   document.querySelectorAll('#kinds .opt').forEach(b => b.setAttribute('aria-pressed','false'));
   $('kindNext').disabled = true; $('note').value=''; resetRec();
   go(0);
