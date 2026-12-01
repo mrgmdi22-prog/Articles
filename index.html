@@ -321,6 +321,17 @@ button{font:inherit;color:inherit}
 .other-box input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-w)}
 .other-box .err{color:var(--rec);font-size:16px;margin:-6px 0 10px}
 .other-box .btn{width:100%}
+.rev-entry{display:flex;align-items:center;gap:14px;width:100%;max-width:520px;margin:18px auto 0;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 16px;cursor:pointer;text-align:start;transition:border-color .15s}
+.rev-entry:hover{border-color:var(--teal)}
+.re-ico{font-size:28px;flex:none}
+.re-t{flex:1}
+.re-t b{display:block;font-family:var(--display);font-size:20px}
+.re-t small{display:block;font-size:15px;color:var(--soft);line-height:1.6}
+.re-arr{font-size:28px;color:var(--teal);flex:none}
+.back-link{align-self:flex-start;margin-bottom:6px;text-decoration:none;color:var(--teal);font-weight:600}
+.seg .opt small{display:block;font-size:15px;color:var(--soft);line-height:1.6;font-weight:400}
+#revSend{width:100%;max-width:440px;min-height:64px;font-size:21px}
+#revErr{color:var(--rec);font-size:16px;text-align:center;margin-top:8px}
 </style>
 </head>
 <body>
@@ -351,6 +362,11 @@ button{font:inherit;color:inherit}
     <figure class="paint"><img src="assets/window-800.jpg" srcset="assets/window-800.jpg 800w, assets/window-1600.jpg 1600w" sizes="(min-width:600px) 480px, 92vw" width="800" height="447" alt="لوحة مائية: نافذة خشبية سروية فيروزية منقوشة، مفتوحة على حديقة وجبل"></figure>
     <button class="btn main" type="button" data-go="1">ابدأ الآن</button>
     <p class="minor" style="margin-top:8px">لن يستغرق الأمر أكثر من دقيقتين</p>
+    <button class="rev-entry" type="button" id="toReview">
+      <span class="re-ico">📝</span>
+      <span class="re-t"><b>عندك نص مكتوب؟</b><small>أراجعه لغوياً وأحرّره، بعين إنسان يتحمّل مسؤولية كل كلمة</small></span>
+      <span class="re-arr">‹</span>
+    </button>
     <div class="trust">
       <span><i>✓</i>الفقرة الأولى مجاناً</span>
       <span><i>✓</i>كلامك يبقى بيننا</span>
@@ -503,12 +519,70 @@ button{font:inherit;color:inherit}
     <details class="rev-sum"><summary>راجع بيانات طلبك</summary><div class="sum" id="sum"></div></details>
   </section>
 
+  <!-- 7: المراجعة اللغوية -->
+  <section class="screen" data-s="7">
+    <button class="link back-link" type="button" data-go="0">› العودة إلى البداية</button>
+    <h2 class="q">المراجعة اللغوية والتحرير</h2>
+    <p class="hint">أدوات التصحيح الآلي تلتقط الخطأ الظاهر، وتفوتها دقائق العربية. هنا يقرأ نصك إنسانٌ يضبط لغته، ويحفظ أسلوبك، ويتحمّل مسؤولية كل كلمة.</p>
+
+    <div class="field"><span class="lbl">ما نوع نصك؟</span>
+      <div class="chips" id="revTypes">
+        <button class="chip" type="button" aria-pressed="false" data-v="كتاب أو رواية"><span>📚</span>كتاب أو رواية</button>
+        <button class="chip" type="button" aria-pressed="false" data-v="رسالة جامعية أو بحث"><span>🎓</span>رسالة جامعية أو بحث</button>
+        <button class="chip" type="button" aria-pressed="false" data-v="خطاب أو كلمة رسمية"><span>🏛️</span>خطاب أو كلمة رسمية</button>
+        <button class="chip" type="button" aria-pressed="false" data-v="محتوى لموقع أو إعلان"><span>💻</span>محتوى لموقع أو إعلان</button>
+        <button class="chip other" type="button" aria-pressed="false" data-v="نص آخر"><span>✏️</span>نص آخر</button>
+      </div>
+    </div>
+
+    <div class="field"><span class="lbl">ما الذي تحتاجه؟</span>
+      <div class="seg" id="revLevels">
+        <button class="opt" type="button" data-v="تدقيق لغوي" style="--c:var(--teal);--w:var(--teal-w)" aria-pressed="true"><span class="txt"><b>تدقيق لغوي</b><small>الإملاء والنحو وعلامات الترقيم، دون مساس بأسلوبك.</small></span><span class="tick">✓</span></button>
+        <button class="opt" type="button" data-v="تدقيق وتحرير" style="--c:var(--sand);--w:var(--sand-w)" aria-pressed="false"><span class="txt"><b>تدقيق وتحرير</b><small>ما سبق، مع تحسين الصياغة وتماسك الجمل ووضوح المعنى.</small></span><span class="tick">✓</span></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="revName">اسمك كما تحب أن أخاطبك</label>
+      <input id="revName" type="text" autocomplete="given-name" placeholder="الاسم الذي أناديك به">
+    </div>
+    <div class="field">
+      <label for="revSize">حجم النص تقريباً <span class="opt-l">(اختياري)</span></label>
+      <input id="revSize" type="text" placeholder="مثلاً: ٤٠ صفحة، أو ١٢ ألف كلمة">
+    </div>
+    <div class="field">
+      <label for="revDue">متى تحتاجه؟ <span class="opt-l">(اختياري)</span></label>
+      <input id="revDue" type="text" placeholder="مثلاً: خلال أسبوعين">
+    </div>
+    <div class="field">
+      <label for="revNote">ملاحظة <span class="opt-l">(اختيارية)</span></label>
+      <textarea id="revNote" rows="2" placeholder="ما الذي يهمك أكثر في المراجعة؟"></textarea>
+    </div>
+
+    <div class="pay" id="payBox2">
+      <div class="pay-h"><span>💳</span><b>هذه خدمة مدفوعة</b></div>
+      <p>يُحدَّد السعر بحسب <b>حجم النص ونوع الخدمة</b>، ويصلك قبل أي دفع.</p>
+      <ol class="pay-steps">
+        <li><b>ترسل النص:</b> أطّلع عليه، وأرسل لك السعر والموعد.</li>
+        <li><b>إن رضيت:</b> تحوّل المبلغ تحويلاً بنكياً.</li>
+        <li><b>بعد وصول المبلغ:</b> أبدأ، ويصلك نصك مراجَعاً.</li>
+      </ol>
+      <label class="agree"><input type="checkbox" id="agree2"> <span>علمتُ أن الخدمة مدفوعة، وأن السعر يصلني قبل أي دفع.</span></label>
+    </div>
+
+    <div class="err hidden" id="revErr"></div>
+    <div class="send-wrap">
+      <a class="btn wa off" id="revSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>أرسل طلبي عبر واتساب</a>
+      <p class="minor">ثم أرفق ملف نصك في المحادثة نفسها (Word أو PDF).</p>
+    </div>
+  </section>
+
   <!-- 6: الختام -->
   <section class="screen done" data-s="6">
     <div class="done-art"><img src="assets/window-800.jpg" width="800" height="447" alt="" loading="lazy"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span></div>
     <h2 class="q" id="thanks">شكراً لك</h2>
         <p class="hint" style="margin-top:14px">ما الذي سيحدث الآن؟</p>
-    <ol class="next">
+    <ol class="next" id="nextList">
       <li>أستمع إلى رسالتك بعناية.</li>
       <li>أرسل إليك الفقرة الأولى مجاناً عبر واتساب.</li>
       <li>إن أعجبتك، نتفق على السعر والموعد، ويصلك النص كاملاً.</li>
@@ -551,6 +625,7 @@ button{font:inherit;color:inherit}
     <h3>عن الخدمة</h3>
     <div class="acc">
       <details><summary>الباقات</summary><ul><li><b>مقال وصورة:</b> المقال كاملاً، وصورة بأجمل عباراته، وتعديل واحد.</li><li><b>مقال:</b> صياغة أدبية في ملف PDF مرتب، وتعديل واحد.</li><li><b>عبارة في صورة:</b> أجمل عبارة من كلامك في تصميم أنيق.</li></ul><p>أخبرك بالسعر بعد سماع رسالتك.</p></details>
+      <details><summary>المراجعة اللغوية</summary><p>أراجع الكتب والرسائل الجامعية والبحوث والخطابات والمحتوى: تدقيقاً لغوياً للإملاء والنحو والترقيم، أو تدقيقاً مع تحرير الأسلوب. ويُحدَّد السعر بحسب حجم النص.</p></details>
       <details><summary>الدفع</summary><p>بالتحويل البنكي بعد الاتفاق على السعر، ويصلك العمل كاملاً بعد وصول المبلغ. والفقرة الأولى مجاناً قبل أي دفع.</p></details>
       <details><summary>الخصوصية</summary><ul><li>رسالتك الصوتية تصلني عبر واتساب في محادثة خاصة مشفّرة، ولا تُحفظ على الموقع ولا على أي سحابة.</li><li>لا أنشر شيئاً من كلامك أو نصك إلا بموافقتك الصريحة.</li><li>النص لك: تنشره باسمك أو تحتفظ به لنفسك.</li><li>أحذف رسالتك الصوتية بعد التسليم إن طلبت ذلك.</li></ul></details>
       <details><summary>هل يجب أن أتكلم بالفصحى؟</summary><p>أبداً. تكلّم بلهجتك، ودوري أن أحوّل كلامك إلى فصحى جميلة.</p></details>
@@ -686,8 +761,8 @@ $('home').addEventListener('click', () => go(0));
 /* المناسبات */
 $('chips').innerHTML = OCCASIONS.map(o => '<button class="chip" type="button" aria-pressed="false" data-v="'+o[1]+'"><span>'+o[0]+'</span>'+o[1]+'</button>').join('')
   + '<button class="chip other" type="button" aria-pressed="false" data-v="'+OTHER+'"><span>✏️</span>'+OTHER+'</button>';
-function markChips(){ document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.v === state.occasion))); }
-document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+function markChips(){ document.querySelectorAll('#chips .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.v === state.occasion))); }
+document.querySelectorAll('#chips .chip').forEach(c => c.addEventListener('click', () => {
   state.occasion = c.dataset.v; markChips();
   const other = state.occasion === OTHER;
   show($('otherBox'), other);
@@ -916,6 +991,7 @@ function finish(e){
     return;
   }
   $('thanks').textContent = 'شكراً لك يا ' + $('name').value.trim();
+  $('nextList').innerHTML = NEXT_VOICE;
   setTimeout(() => go(6), 1200);
 }
 $('waSend').addEventListener('click', finish);
@@ -928,7 +1004,53 @@ $('agree').addEventListener('change', () => {
 });
 $('waUp').addEventListener('click', finish);
 
+
+/* ===== المراجعة اللغوية ===== */
+const rev = { type:'', level:'تدقيق لغوي' };
+function revSingle(sel, key, onPick){
+  const btns = document.querySelectorAll(sel);
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    rev[key] = b.dataset.v; if (onPick) onPick();
+  }));
+}
+function revMessage(){
+  const v = id => $(id).value.trim();
+  let t = 'السلام عليكم أستاذ أحمد،\nطلب مراجعة لغوية من صفحة «قل ما في نفسك»:\n'
+        + '• الاسم: ' + v('revName') + '\n'
+        + '• نوع النص: ' + rev.type + '\n'
+        + '• الخدمة: ' + rev.level;
+  if (v('revSize')) t += '\n• الحجم التقريبي: ' + v('revSize');
+  if (v('revDue'))  t += '\n• الموعد المطلوب: ' + v('revDue');
+  if (v('revNote')) t += '\n• ملاحظة: ' + v('revNote');
+  return t + '\n• ✓ علمتُ أن الخدمة مدفوعة\n\n📎 أرفق لك ملف النص الآن.';
+}
+function revUpdate(){
+  const ready = rev.type && $('revName').value.trim() && $('agree2').checked;
+  setOff($('revSend'), !ready);
+  $('payBox2').classList.toggle('ok', $('agree2').checked);
+  if (ready){ $('revSend').href = waLink(revMessage()); show($('revErr'), false); }
+  else {
+    const miss = !rev.type ? 'اختر نوع نصك' : !$('revName').value.trim() ? 'اكتب اسمك' : 'ضع علامة على «علمتُ أن الخدمة مدفوعة»';
+    $('revErr').textContent = miss + ' ليعمل الزر.'; show($('revErr'), true);
+  }
+}
+revSingle('#revTypes .chip', 'type', revUpdate);
+revSingle('#revLevels .opt', 'level', revUpdate);
+['revName','revSize','revDue','revNote'].forEach(id => $(id).addEventListener('input', revUpdate));
+$('agree2').addEventListener('change', revUpdate);
+$('toReview').addEventListener('click', () => { go(7); revUpdate(); });
+const NEXT_VOICE = $('nextList').innerHTML;
+const NEXT_REV = '<li>أطّلع على نصك وأقدّر حجمه.</li><li>أرسل إليك السعر والموعد عبر واتساب.</li><li>بعد التحويل أبدأ، ويصلك نصك مراجَعاً.</li>';
+$('revSend').addEventListener('click', e => {
+  if ($('revSend').classList.contains('off')){ e.preventDefault(); return; }
+  $('thanks').textContent = 'شكراً لك يا ' + $('revName').value.trim();
+  $('nextList').innerHTML = NEXT_REV;
+  setTimeout(() => go(6), 1200);
+});
+
 $('restart').addEventListener('click', () => {
+  $('nextList').innerHTML = NEXT_VOICE;
   state.occasion=''; state.kind=''; state.skipRec=false; uploadingFor=null; markChips(); show($('otherBox'), false); $('otherText').value=''; $('who').value='';
   document.querySelectorAll('#kinds .opt').forEach(b => b.setAttribute('aria-pressed','false'));
   $('kindNext').disabled = true; $('note').value=''; $('sign').value=''; resetRec();
