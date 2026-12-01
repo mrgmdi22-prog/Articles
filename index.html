@@ -11,11 +11,11 @@
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: دافئ أدبي هادئ، كرسالة مكتوبة بخط اليد
-IDEA: الصوت يتحول إلى حبر على ورقة
-PICTURE: موجة صوت فيروزية تنساب فتصير سطوراً على ورقة بجانب ريشة
-COLOUR and TYPE: ورق عاجي فاتح، فيروزي رئيسي، رملي مساند؛ المسيري للعناوين وبلكس للنص وخط الرقعة للمسة اليد
-LAYOUT: واجهة بعنوان وصورة، ثم بطاقة تسجيل بثلاث خطوات واضحة، ثم الأقسام بهدوء
+VOICE: دافئ أدبي هادئ، كمن يجلس معك ليسمعك
+IDEA: رحلة قصيرة من صوتك إلى نص مكتوب، شاشة بعد شاشة
+PICTURE: موجة صوت تنساب فتصير سطوراً على ورقة بجانب ريشة
+COLOUR and TYPE: ورق عاجي فاتح، فيروزي رئيسي، رملي مساند؛ المسيري للعناوين وبلكس للنص والرقعة للمسة اليد
+LAYOUT: شاشة واحدة في كل خطوة، شريط تقدّم أعلاها، وزر الانتقال أسفلها؛ والتعريف بالكاتب في درج جانبي
 */
 :root{
   --paper:#FBF8F2; --card:#FFFFFF; --ink:#2A3A3E; --soft:#5C6D71; --line:#E7E2D8;
@@ -26,619 +26,586 @@ LAYOUT: واجهة بعنوان وصورة، ثم بطاقة تسجيل بثلا
   --hand:'Aref Ruqaa','El Messiri',serif;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.9;overflow-x:clip}
-a{color:var(--teal)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-h1,h2,h3{font-family:var(--display);line-height:1.35;margin:0 0 .4em;text-wrap:balance}
-h1{font-size:clamp(36px,6vw,56px);line-height:1.2}
-h2{font-size:clamp(28px,4.4vw,38px)}
-h3{font-size:23px}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.85;overflow-x:clip;
+  background-image:radial-gradient(circle at 85% 0%,#E9F5F2 0,transparent 45%),radial-gradient(circle at 0% 100%,#F8EEDF 0,transparent 40%);background-attachment:fixed}
+h1,h2,h3{font-family:var(--display);line-height:1.3;margin:0 0 .35em;text-wrap:balance}
 p{margin:0 0 1em}
-button{font:inherit}
+a{color:var(--teal)}
+button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-
-/* شريط علوي */
-.top{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand .logo{width:42px;height:42px;border-radius:12px;background:var(--teal-w);display:grid;place-items:center;color:var(--teal)}
-.brand b{font-family:var(--display);font-size:22px;display:block;line-height:1.1}
-.brand small{font-size:14px;color:var(--soft);display:block;line-height:1.3}
-.top nav{display:flex;align-items:center;gap:6px}
-.top nav a{font-size:17px;text-decoration:none;color:var(--soft);padding:8px 12px;border-radius:99px}
-.top nav a:hover{background:var(--teal-w);color:var(--teal)}
-.top nav a.cta{background:var(--teal);color:#fff}
-@media(max-width:760px){.top nav a.opt{display:none}}
-
-/* الواجهة */
-.hero{padding:44px 0 10px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--sand-w);color:var(--sand);font-weight:600;font-size:16px;padding:5px 16px;border-radius:99px;margin-bottom:14px}
-.hand{font-family:var(--hand);color:var(--teal);font-weight:700}
-.lead{font-size:21px;color:var(--soft);max-width:560px}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:16px;color:var(--soft)}
-.trust span{display:inline-flex;align-items:center;gap:6px}
-.trust i{width:22px;height:22px;border-radius:50%;background:var(--teal-w);color:var(--teal);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
-.art{width:100%;height:auto;display:block}
-.art .bar{transform-origin:center;transform-box:fill-box;animation:wave 1.6s ease-in-out infinite}
-@keyframes wave{50%{transform:scaleY(.45)}}
-@media(prefers-reduced-motion:reduce){.art .bar,.mic.on{animation:none!important}}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;text-align:center}.lead{margin-inline:auto}.hero-btns,.trust{justify-content:center}.art{max-width:440px;margin:0 auto}}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:19px;font-weight:600;min-height:52px;padding:10px 26px;border-radius:99px;border:0;cursor:pointer;text-decoration:none;transition:transform .12s,background .12s}
-.btn:active{transform:scale(.97)}
-.btn.main{background:var(--teal);color:#fff}.btn.main:hover{background:var(--teal-d)}
-.btn.wa{background:var(--wa);color:#fff}
-.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.btn.ghost:hover{border-color:var(--teal);color:var(--teal)}
-.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.btn svg{width:22px;height:22px;flex:none}
-
-/* بطاقة الطلب */
-.order{padding:30px 0 50px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:30px;box-shadow:0 18px 50px rgba(42,58,62,.08);max-width:760px;margin:0 auto;overflow:hidden}
-.panel-head{background:linear-gradient(180deg,var(--teal-w),#fff);padding:26px 26px 10px;text-align:center}
-.panel-head h2{margin-bottom:6px}
-.panel-head p{color:var(--soft);font-size:17px;margin:0}
-.steps-bar{display:flex;justify-content:center;gap:8px;margin:18px 0 4px;list-style:none;padding:0}
-.steps-bar li{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--soft)}
-.steps-bar li b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line);font-family:var(--display)}
-.steps-bar li.active{color:var(--teal)}.steps-bar li.active b{border-color:var(--teal);color:var(--teal)}
-.steps-bar li.done b{background:var(--teal);border-color:var(--teal);color:#fff}
-.steps-bar li+li::before{content:"";width:26px;height:2px;background:var(--line);margin-inline-end:4px}
-@media(max-width:480px){.steps-bar li span{display:none}}
-.panel-body{padding:16px 26px 30px}
-.stage{border-top:1px dashed var(--line);padding-top:22px;margin-top:22px}
-.stage:first-child{border:0;margin:0;padding:0}
-.stage-title{font-family:var(--display);font-size:22px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:10px}
-.stage-title b{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:17px}
-.locked{opacity:.38;pointer-events:none;filter:grayscale(.3)}
-
-.mic-zone{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0}
-.mic{width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;background:var(--teal);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 12px var(--teal-w),0 12px 30px rgba(35,130,124,.3);transition:transform .15s}
-.mic:hover{transform:scale(1.04)}
-.mic svg{width:56px;height:56px}
-.mic.on{background:var(--rec);box-shadow:0 0 0 12px #F7E0DE;animation:pulse 1.4s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 22px #F7E0DE}}
-.timer{font-family:var(--display);font-size:32px;font-weight:600;direction:ltr}
-.mic-label{font-size:19px;font-weight:600}
-.mic-tip{font-size:16px;color:var(--soft);text-align:center;max-width:440px}
-.review{background:var(--paper);border-radius:18px;padding:14px;margin-top:10px}
-.review audio{width:100%}
-.review .row{display:flex;justify-content:center;margin-top:8px}
-
-.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:560px){.kinds{grid-template-columns:1fr}}
-.kind{position:relative;cursor:pointer}
-.kind input{position:absolute;opacity:0;pointer-events:none}
-.kind .box{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;border:2px solid var(--line);border-radius:20px;padding:18px 12px;height:100%;transition:border-color .12s,background .12s}
-.kind .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--w);color:var(--c)}
-.kind .ico svg{width:28px;height:28px}
-.kind .box>span:last-child{display:flex;flex-direction:column}
-.kind b{font-size:19px}
-.kind small{font-size:15px;color:var(--soft);line-height:1.5}
-.kind input:checked+.box{border-color:var(--c);background:var(--w)}
-.kind input:focus-visible+.box{outline:3px solid var(--teal);outline-offset:2px}
-.kind .pick{position:absolute;top:10px;inset-inline-start:10px;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:none;place-items:center;font-size:14px}
-.kind input:checked~.pick{display:grid}
-@media(max-width:560px){.kind .box{flex-direction:row;text-align:start;padding:14px}}
-@media(max-width:480px){.send .btn{font-size:18px;padding:10px 16px}}
-
-.field{margin-top:16px}
-.field label{display:block;font-weight:600;font-size:18px;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;font:inherit;font-size:18px;padding:13px 16px;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink)}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-w)}
-details.more{margin-top:16px;border:1.5px solid var(--line);border-radius:16px;padding:4px 16px}
-details.more summary{cursor:pointer;font-weight:600;font-size:18px;padding:10px 0;color:var(--teal);list-style:none}
-details.more summary::-webkit-details-marker{display:none}
-details.more summary::before{content:"＋ ";}
-details.more[open] summary::before{content:"－ ";}
-details.more .field:first-of-type{margin-top:4px}
-details.more{padding-bottom:12px}
-
-.send{text-align:center}
-.send .btn{width:100%;max-width:420px;min-height:60px;font-size:21px}
-.note{font-size:16px;color:var(--soft);margin:10px 0 0}
-.msg{background:var(--sand-w);border-radius:16px;padding:12px 16px;font-size:17px;margin-top:14px;text-align:start}
-.alt{text-align:center;margin:20px 0 0;font-size:17px;color:var(--soft)}
 .hidden{display:none!important}
 
-/* الأقسام */
-.band{padding:60px 0}
-.band.tint{background:var(--teal-w)}
-.band.sand{background:var(--sand-w)}
-.center{text-align:center}
-.sub{color:var(--soft);max-width:640px;margin:0 auto 28px;text-align:center}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
-.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
-@media(max-width:820px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.how{grid-template-columns:1fr}}
-.how .ico{width:58px;height:58px;border-radius:18px;background:var(--teal-w);color:var(--teal);display:grid;place-items:center;margin-bottom:12px}
-.how .ico svg{width:30px;height:30px}
-.how p{margin:0;color:var(--soft)}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:880px;margin:0 auto;padding:0 18px;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:0;text-align:start}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--teal-w);color:var(--teal);display:grid;place-items:center;flex:none}
+.logo svg{width:24px;height:24px}
+.brand b{font-family:var(--display);font-size:21px;display:block;line-height:1.15}
+.brand small{display:block;font-size:14px;color:var(--soft);line-height:1.3}
+.about-btn{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:5px 6px 5px 16px;cursor:pointer;font-size:17px;font-weight:600;min-height:46px;flex:none}
+.about-btn:hover{border-color:var(--teal);color:var(--teal)}
+.mono{width:34px;height:34px;border-radius:50%;background:var(--sand-w);color:var(--sand);display:grid;place-items:center;font-family:var(--hand);font-size:20px;flex:none}
+@media(max-width:400px){.brand small{display:none}}
 
-.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-@media(max-width:820px){.pk{grid-template-columns:1fr}}
-.pk .card{position:relative;display:flex;flex-direction:column}
-.pk .tag{align-self:flex-start;font-size:15px;font-weight:600;color:var(--c);background:var(--w);padding:3px 14px;border-radius:99px;margin-bottom:10px}
-.pk ul{list-style:none;margin:0 0 18px;padding:0;flex:1}
-.pk li{padding:5px 0;padding-inline-start:30px;position:relative}
-.pk li::before{content:"✓";position:absolute;inset-inline-start:0;top:5px;width:22px;height:22px;border-radius:50%;background:var(--w);color:var(--c);display:grid;place-items:center;font-size:13px;font-weight:700;line-height:22px}
-.pk .best{border:2px solid var(--teal);box-shadow:0 14px 40px rgba(35,130,124,.14)}
-.pk .ribbon{position:absolute;top:-14px;inset-inline-end:20px;background:var(--teal);color:#fff;font-size:15px;font-weight:600;padding:3px 14px;border-radius:99px}
-.pk .btn{width:100%}
-.offer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
-@media(max-width:700px){.offer{grid-template-columns:1fr}}
-.offer .card{display:flex;gap:14px;align-items:flex-start}
-.offer .emo{font-size:30px;line-height:1}
-.offer p{margin:0}
+.app{max-width:720px;margin:0 auto;padding:18px 18px 40px;min-height:calc(100vh - 65px);display:flex;flex-direction:column}
+.progress{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
+.back{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.back:hover{border-color:var(--teal);color:var(--teal)}
+.back svg{width:22px;height:22px}
+.track{flex:1;height:10px;border-radius:99px;background:#ECE7DD;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:linear-gradient(270deg,var(--sand),var(--teal));border-radius:99px;transition:width .45s ease}
+.count{font-size:16px;font-weight:600;color:var(--soft);white-space:nowrap}
 
-.occ{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.occ button{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:9px 20px;font-size:18px;color:var(--ink);cursor:pointer;min-height:46px}
-.occ button:hover{border-color:var(--sand);color:var(--sand)}
+.screen{display:none;flex:1;flex-direction:column}
+.screen.active{display:flex;animation:in .38s ease both}
+.screen.active.rev{animation-name:inRev}
+@keyframes in{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes inRev{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.active,.art .bar,.mic.on{animation:none!important}}
+.q{font-size:clamp(28px,5.4vw,40px)}
+.hint{color:var(--soft);font-size:18px;margin-bottom:22px}
+.grow{flex:1}
+.actions{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.actions .btn.main{flex:1;max-width:360px;margin-inline-start:auto}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:17px;padding:8px 4px}
+.link:hover{color:var(--teal)}
 
-.privacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:820px){.privacy{grid-template-columns:1fr}}
-.privacy .card h3{display:flex;align-items:center;gap:10px}
-.privacy .card p{margin:0;color:var(--soft)}
-.privacy h3 i{font-style:normal;width:38px;height:38px;border-radius:12px;background:var(--rose-w);color:var(--rose);display:grid;place-items:center;font-size:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:19px;font-weight:600;min-height:56px;padding:10px 28px;border-radius:99px;border:0;cursor:pointer;text-decoration:none;transition:transform .12s,background .12s,opacity .12s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--teal);color:#fff;box-shadow:0 10px 24px rgba(35,130,124,.22)}
+.btn.main:hover{background:var(--teal-d)}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(30,158,85,.22)}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;transform:none}
+.btn svg{width:22px;height:22px;flex:none}
 
-.badge{display:flex;gap:18px;align-items:center;max-width:760px;margin:30px auto 0;background:#fff;border:1.5px solid var(--teal);border-radius:22px;padding:20px 24px}
-.badge .seal{flex:none;width:70px;height:70px;border-radius:50%;background:var(--teal-w);display:grid;place-items:center;color:var(--teal)}
-.badge .seal svg{width:38px;height:38px}
-.badge b{font-family:var(--display);font-size:22px;display:block}
-.badge small{display:block;color:var(--soft);font-size:16px}
-@media(max-width:520px){.badge{flex-direction:column;text-align:center}}
+.welcome{text-align:center;justify-content:center}
+.eyebrow{display:inline-flex;align-self:center;gap:8px;background:var(--sand-w);color:var(--sand);font-weight:600;font-size:16px;padding:5px 16px;border-radius:99px;margin-bottom:12px}
+.welcome h1{font-size:clamp(36px,7vw,54px);line-height:1.2}
+.hand{font-family:var(--hand);color:var(--teal)}
+.welcome .lead{font-size:20px;color:var(--soft);max-width:540px;margin:0 auto 6px}
+.art{width:100%;max-width:400px;height:auto;margin:6px auto 0;display:block}
+.art .bar{transform-origin:center;transform-box:fill-box;animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{50%{transform:scaleY(.45)}}
+.welcome .btn.main{align-self:center;min-width:260px;font-size:21px;min-height:62px;margin-top:8px}
+.trust{display:flex;gap:10px 18px;flex-wrap:wrap;justify-content:center;margin-top:18px;font-size:16px;color:var(--soft)}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust i{width:22px;height:22px;border-radius:50%;background:var(--teal-w);color:var(--teal);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+.minor{margin-top:14px;font-size:16px;color:var(--soft)}
 
-.faq{max-width:760px;margin:0 auto}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 20px;margin-bottom:12px}
-.faq summary{cursor:pointer;font-weight:600;font-size:19px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"＋";color:var(--teal);flex:none}
-.faq details[open] summary::after{content:"－"}
-.faq details p{color:var(--soft);margin:0 0 14px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chip{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 10px;cursor:pointer;font-size:17px;font-weight:600;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;transition:border-color .12s,background .12s;line-height:1.5}
+.chip span{font-size:26px;line-height:1}
+.chip:hover{border-color:var(--sand)}
+.chip[aria-pressed=true]{border-color:var(--sand);background:var(--sand-w)}
 
-.writings{text-align:center}
-.writings .hand{font-size:clamp(26px,4vw,34px);display:block;margin-bottom:10px}
+.options{display:grid;gap:14px}
+.opt{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px;cursor:pointer;text-align:start;width:100%;position:relative;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--c)}
+.opt[aria-pressed=true]{border-color:var(--c);background:var(--w)}
+.opt .ico{width:60px;height:60px;border-radius:18px;background:var(--w);color:var(--c);display:grid;place-items:center;flex:none}
+.opt[aria-pressed=true] .ico{background:#fff}
+.opt .ico svg{width:30px;height:30px}
+.opt b{display:block;font-size:21px;font-family:var(--display)}
+.opt small{display:block;font-size:16px;color:var(--soft);line-height:1.6}
+.opt .tag{position:absolute;top:-12px;inset-inline-end:18px;background:var(--teal);color:#fff;font-size:14px;font-weight:600;padding:2px 12px;border-radius:99px}
+.opt .tick{margin-inline-start:auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:#fff;font-size:15px}
+.opt[aria-pressed=true] .tick{background:var(--c);border-color:var(--c)}
 
-footer{border-top:1px solid var(--line);padding:30px 0 100px;text-align:center;color:var(--soft);font-size:17px}
-footer a{text-decoration:none}
+.rec{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px 20px;text-align:center;box-shadow:0 16px 40px rgba(42,58,62,.06)}
+.mic{width:140px;height:140px;border-radius:50%;border:0;cursor:pointer;background:var(--teal);color:#fff;display:grid;place-items:center;margin:0 auto;box-shadow:0 0 0 12px var(--teal-w),0 14px 30px rgba(35,130,124,.3);transition:transform .15s}
+.mic:hover{transform:scale(1.04)}
+.mic svg{width:58px;height:58px}
+.mic.on{background:var(--rec);box-shadow:0 0 0 12px #F7E0DE;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 22px #F7E0DE}}
+.timer{font-family:var(--display);font-size:34px;font-weight:600;direction:ltr;margin-top:18px}
+.mic-label{font-size:19px;font-weight:600}
+.prompts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.prompts span{font-size:15px;background:var(--paper);border-radius:99px;padding:4px 14px;color:var(--soft)}
+.review{background:var(--teal-w);border-radius:20px;padding:14px;margin-top:16px}
+.review audio{width:100%}
+.review .row{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.msg{background:var(--sand-w);border-radius:16px;padding:12px 16px;font-size:17px;margin-top:14px;text-align:start}
 
-/* زر ثابت للجوال */
-.dock{position:fixed;bottom:14px;left:14px;right:14px;z-index:30;display:none}
-.dock .btn{width:100%;min-height:58px;box-shadow:0 10px 30px rgba(35,130,124,.35)}
-@media(max-width:760px){.dock.show{display:block}}
+.field{margin-bottom:18px}
+.field>label,.field>.lbl{display:block;font-weight:600;font-size:19px;margin-bottom:8px}
+.field input,.field textarea{width:100%;font:inherit;font-size:19px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-w)}
+.field .err{color:var(--rec);font-size:16px;margin-top:6px}
+.seg{display:grid;gap:10px}
+.seg .opt{padding:14px 16px}
+.seg .opt b{font-size:18px;font-family:var(--body)}
+
+.sum{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.sum .r{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sum .r:last-child{border:0}
+.sum .k{color:var(--soft);font-size:16px;width:86px;flex:none;padding-top:2px}
+.sum .v{flex:1;font-weight:600;overflow-wrap:anywhere}
+.sum .v audio{width:100%;margin-top:-4px}
+.sum .ed{background:none;border:0;color:var(--teal);cursor:pointer;font-size:16px;font-weight:600;padding:2px 4px;flex:none;min-height:32px}
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:560px){.perks{grid-template-columns:1fr}}
+.perks div{background:var(--sand-w);border-radius:18px;padding:12px 16px;font-size:16px;line-height:1.7}
+.send-wrap{text-align:center;margin-top:22px}
+.send-wrap .btn{width:100%;max-width:440px;min-height:62px;font-size:21px}
+
+.done{text-align:center;justify-content:center}
+.done .seal{width:96px;height:96px;border-radius:50%;background:var(--teal-w);color:var(--teal);display:grid;place-items:center;margin:0 auto 16px}
+.done .seal svg{width:48px;height:48px}
+.next{list-style:none;padding:0;margin:8px auto 22px;max-width:460px;text-align:start;counter-reset:n}
+.next li{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.next li::before{counter-increment:n;content:counter(n);width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:var(--display);flex:none}
+
+.scrim{position:fixed;inset:0;background:rgba(42,58,62,.32);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(420px,92vw);background:var(--paper);z-index:50;transform:translateX(105%);transition:transform .3s ease;overflow-y:auto;box-shadow:-20px 0 50px rgba(42,58,62,.15);visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+@media(prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
+.dr-head{position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);z-index:1}
+.dr-head b{font-family:var(--display);font-size:20px}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:22px;line-height:1}
+.dr-body{padding:22px 20px 40px}
+.profile{text-align:center;margin-bottom:18px}
+.profile .big{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--sand-w),var(--teal-w));display:grid;place-items:center;margin:0 auto 10px;font-family:var(--hand);font-size:46px;color:var(--teal);border:3px solid #fff;box-shadow:0 8px 20px rgba(42,58,62,.1)}
+.profile h2{font-size:28px;margin-bottom:2px}
+.profile .role{color:var(--sand);font-weight:600;font-size:17px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
+.roles span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 14px;font-size:15px}
+.bio{font-size:18px;line-height:1.95}
+.badge{display:flex;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--teal);border-radius:20px;padding:14px 16px;margin:16px 0}
+.badge .s{width:52px;height:52px;border-radius:50%;background:var(--teal-w);color:var(--teal);display:grid;place-items:center;flex:none}
+.badge .s svg{width:28px;height:28px}
+.badge b{display:block;font-size:18px}
+.badge small{display:block;color:var(--soft);font-size:15px;line-height:1.6}
+.dr-links{display:grid;gap:10px;margin-bottom:22px}
+.dr-links .btn{min-height:50px;font-size:17px}
+.dr-body h3{font-size:21px;margin:22px 0 10px}
+.acc details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:2px 16px;margin-bottom:10px}
+.acc summary{cursor:pointer;font-weight:600;font-size:17px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"＋";color:var(--teal);flex:none}
+.acc details[open] summary::after{content:"－"}
+.acc p,.acc ul{color:var(--soft);font-size:16px;margin:0 0 12px}
+.acc ul{padding-inline-start:20px}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="#">
-      <span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-6 1-11 5-13 12l-2 4 4-2c7-2 11-7 12-13z"/><path d="M14 10l-7 7"/></svg></span>
-      <span><b>قل ما في نفسك</b><small>أحمد بن سالم</small></span>
-    </a>
-    <nav>
-      <a class="opt" href="#how">كيف تعمل</a>
-      <a class="opt" href="#packages">الباقات</a>
-      <a class="opt" href="#faq">أسئلة</a>
-      <a class="cta" href="#order">ابدأ الآن</a>
-    </nav>
+  <div class="in">
+    <button class="brand" type="button" id="home" aria-label="العودة إلى البداية">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-6 1-11 5-13 12l-2 4 4-2c7-2 11-7 12-13z"/><path d="M14 10l-7 7"/></svg></span>
+      <span><b>قل ما في نفسك</b><small>صياغة أدبية لما في صدرك</small></span>
+    </button>
+    <button class="about-btn" type="button" id="aboutBtn" aria-controls="drawer" aria-expanded="false"><span class="mono">أ</span>عن الكاتب</button>
   </div>
 </header>
 
-<main>
-<!-- الواجهة -->
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">✍️ خدمة الصياغة الأدبية</span>
-      <h1>في نفسك كلام<br>لا تجد له <span class="hand">عبارة</span>؟</h1>
-      <p class="lead">تكلّم كما تتكلم مع صديق، وأنا أعيد كلامك إليك مقالاً يشبهك، أو صورة تحمل كلماتك، أو الاثنين معاً.</p>
-      <div class="hero-btns">
-        <a class="btn main" href="#order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>سجّل رسالتك الآن</a>
-        <a class="btn ghost" href="#how">كيف تعمل الخدمة؟</a>
-      </div>
-      <div class="trust">
-        <span><i>✓</i>الفقرة الأولى مجاناً</span>
-        <span><i>✓</i>كلامك يبقى بيننا</span>
-        <span><i>✓</i>ممارس حر موثّق</span>
-      </div>
-    </div>
+<main class="app">
+  <div class="progress hidden" id="progress">
+    <button class="back" type="button" id="backBtn" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="track" aria-hidden="true"><i id="bar"></i></div>
+    <span class="count" id="count"></span>
+  </div>
 
-    <svg class="art" viewBox="0 0 520 420" role="img" aria-label="موجة صوت تنساب فتتحول إلى سطور مكتوبة على ورقة، وبجانبها ريشة">
+  <!-- 0: الترحيب -->
+  <section class="screen welcome active" data-s="0">
+    <span class="eyebrow">✍️ خدمة الصياغة الأدبية</span>
+    <h1>في نفسك كلام<br>لا تجد له <span class="hand">عبارة</span>؟</h1>
+    <p class="lead">تكلّم كما تتكلم مع صديق، وأعيد كلامك إليك مقالاً يشبهك، أو صورة تحمل كلماتك، أو الاثنين معاً.</p>
+    <svg class="art" viewBox="40 40 480 360" role="img" aria-label="موجة صوت تنساب فتتحول إلى سطور مكتوبة على ورقة بجانب ريشة">
       <defs>
-        <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E1F2EF"/><stop offset="1" stop-color="#FBF8F2"/></linearGradient>
+        <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E1F2EF"/><stop offset="1" stop-color="#FBF8F2" stop-opacity="0"/></linearGradient>
         <linearGradient id="g-ink" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#23827C"/><stop offset="1" stop-color="#A9733F"/></linearGradient>
         <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#2A3A3E" flood-opacity=".12"/></filter>
       </defs>
-      <circle cx="270" cy="210" r="190" fill="url(#g-sky)"/>
-      <!-- نجوم خفيفة -->
-      <g fill="#E5BC3F" opacity=".7"><circle cx="120" cy="70" r="3"/><circle cx="430" cy="60" r="2.5"/><circle cx="470" cy="150" r="2"/><circle cx="90" cy="160" r="2"/></g>
-      <!-- الورقة -->
+      <circle cx="270" cy="210" r="180" fill="url(#g-sky)"/>
+      <g fill="#E5BC3F" opacity=".75"><circle cx="120" cy="80" r="3"/><circle cx="430" cy="70" r="2.5"/><circle cx="470" cy="150" r="2"/><circle cx="96" cy="170" r="2"/></g>
       <g filter="url(#sh)" transform="rotate(-5 180 240)">
-        <rect x="60" y="110" width="250" height="270" rx="14" fill="#fff"/>
-        <rect x="60" y="110" width="250" height="270" rx="14" fill="none" stroke="#E7E2D8"/>
-        <g stroke="#EFEAE0" stroke-width="2"><path d="M90 170h190M90 210h190M90 250h190M90 290h190M90 330h190"/></g>
-        <!-- سطور كأنها خط يد -->
+        <rect x="70" y="110" width="240" height="260" rx="14" fill="#fff" stroke="#E7E2D8"/>
+        <g stroke="#EFEAE0" stroke-width="2"><path d="M98 170h184M98 210h184M98 250h184M98 290h184M98 330h184"/></g>
         <g fill="none" stroke="#2A3A3E" stroke-width="3.2" stroke-linecap="round" opacity=".78">
           <path d="M280 162c-12 6-20-4-32 2s-16 8-28 0-20 6-34 2-18-6-30 0"/>
           <path d="M280 202c-14-4-22 6-36 2s-20-6-30 0-18 4-28-2-18 2-26 4"/>
           <path d="M280 242c-10 6-24-2-34 2s-14 6-26 0-22 4-34 0"/>
           <path d="M280 282c-16-2-20 6-34 2s-20-4-32 2"/>
         </g>
-        <circle cx="160" cy="330" r="7" fill="#A9733F" opacity=".85"/>
+        <circle cx="160" cy="326" r="7" fill="#A9733F" opacity=".85"/>
       </g>
-      <!-- موجة الصوت -->
       <g fill="#23827C">
-        <rect class="bar" x="440" y="190" width="10" height="60" rx="5" style="animation-delay:-.2s"/>
-        <rect class="bar" x="460" y="170" width="10" height="100" rx="5" style="animation-delay:-.6s"/>
-        <rect class="bar" x="480" y="200" width="10" height="40" rx="5" style="animation-delay:-1s"/>
-        <rect class="bar" x="420" y="178" width="10" height="84" rx="5" style="animation-delay:-.9s"/>
         <rect class="bar" x="400" y="196" width="10" height="48" rx="5" style="animation-delay:-.4s"/>
+        <rect class="bar" x="420" y="178" width="10" height="84" rx="5" style="animation-delay:-.9s"/>
+        <rect class="bar" x="440" y="190" width="10" height="60" rx="5" style="animation-delay:-.2s"/>
+        <rect class="bar" x="460" y="168" width="10" height="104" rx="5" style="animation-delay:-.6s"/>
+        <rect class="bar" x="480" y="200" width="10" height="40" rx="5" style="animation-delay:-1s"/>
       </g>
-      <!-- الخيط من الصوت إلى الورقة -->
       <path d="M392 220c-30 0-34-40-62-36s-22 44-48 44" fill="none" stroke="url(#g-ink)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
-      <!-- الريشة -->
-      <g transform="translate(330 250) rotate(28)">
+      <g transform="translate(330 252) rotate(28)">
         <path d="M0 0c22-40 58-74 92-86-8 34-40 72-84 92z" fill="#F6EBDB" stroke="#A9733F" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M6 4L82 -78" stroke="#A9733F" stroke-width="2" stroke-linecap="round"/>
         <path d="M0 0l-12 26" stroke="#2A3A3E" stroke-width="3" stroke-linecap="round"/>
       </g>
     </svg>
-  </div>
-</section>
+    <button class="btn main" type="button" data-go="1">ابدأ، في أقل من دقيقتين</button>
+    <div class="trust">
+      <span><i>✓</i>الفقرة الأولى مجاناً</span>
+      <span><i>✓</i>كلامك يبقى بيننا</span>
+      <span><i>✓</i>ممارس حر موثّق</span>
+    </div>
+    <p class="minor">تريد أن تعرف من سيكتب لك؟ <button class="link" type="button" data-drawer>تعرّف على الكاتب</button></p>
+  </section>
 
-<!-- بطاقة الطلب -->
-<section class="order" id="order">
-  <div class="wrap">
-    <div class="panel">
-      <div class="panel-head">
-        <h2>أرسل رسالتك في ثلاث خطوات</h2>
-        <p>لا تهتم بترتيب الكلام ولا بالفصحى، قل ما في نفسك بعفوية.</p>
-        <ol class="steps-bar" id="stepsBar">
-          <li class="active"><b>١</b><span>سجّل</span></li>
-          <li><b>٢</b><span>اختر</span></li>
-          <li><b>٣</b><span>أرسل</span></li>
-        </ol>
+  <!-- 1: المناسبة -->
+  <section class="screen" data-s="1">
+    <h2 class="q">ما المناسبة؟</h2>
+    <p class="hint">اختر الأقرب إلى ما في نفسك، أو تخطَّ هذه الخطوة.</p>
+    <div class="chips" id="chips"></div>
+    <div class="grow"></div>
+    <div class="actions">
+      <button class="link" type="button" data-skip="2">تخطَّ هذه الخطوة</button>
+    </div>
+  </section>
+
+  <!-- 2: نوع الطلب -->
+  <section class="screen" data-s="2">
+    <h2 class="q">ماذا تريد أن يصلك؟</h2>
+    <p class="hint">بعد سماع رسالتك أخبرك بالسعر، ولا تدفع شيئاً قبل أن نتفق.</p>
+    <div class="options" id="kinds">
+      <button class="opt" type="button" data-v="مقال وصورة" style="--c:var(--teal);--w:var(--teal-w)" aria-pressed="false">
+        <span class="tag">الأكثر طلباً</span>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
+        <span><b>مقال وصورة</b><small>المقال كاملاً، وصورة تحمل أجمل عباراته، وتعديل واحد بعد التسليم</small></span>
+        <span class="tick">✓</span>
+      </button>
+      <button class="opt" type="button" data-v="مقال" style="--c:var(--sand);--w:var(--sand-w)" aria-pressed="false">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg></span>
+        <span><b>مقال</b><small>صياغة أدبية لكلامك في ملف PDF مرتب، وتعديل واحد بعد التسليم</small></span>
+        <span class="tick">✓</span>
+      </button>
+      <button class="opt" type="button" data-v="صورة باقتباس" style="--c:var(--sky);--w:var(--sky-w)" aria-pressed="false">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>
+        <span><b>عبارة في صورة</b><small>أختار من كلامك أجمل عبارة، وأصممها صورة جاهزة للمشاركة</small></span>
+        <span class="tick">✓</span>
+      </button>
+    </div>
+    <div class="grow"></div>
+    <div class="actions"><span></span><button class="btn main" type="button" id="kindNext" data-go="3" disabled>التالي</button></div>
+  </section>
+
+  <!-- 3: التسجيل -->
+  <section class="screen" data-s="3">
+    <h2 class="q">والآن، قل ما في نفسك</h2>
+    <p class="hint">بلهجتك وبعفويتك، ولا تهتم بترتيب الكلام. حتى خمس دقائق.</p>
+    <div class="rec">
+      <button class="mic" id="micBtn" type="button" aria-label="ابدأ التسجيل">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></svg>
+      </button>
+      <div class="timer" id="timer">00:00</div>
+      <div class="mic-label" id="micLabel">اضغط الميكروفون وابدأ الكلام</div>
+      <div class="prompts" id="prompts"><span>لمن هذا الكلام؟</span><span>ماذا تشعر؟</span><span>ما الذي تريد أن يصل؟</span></div>
+      <div class="review hidden" id="review">
+        <audio id="player" controls></audio>
+        <div class="row"><button class="btn ghost" type="button" id="redo">↻ أعد التسجيل</button></div>
       </div>
-      <div class="panel-body">
+      <div class="msg hidden" id="micErr"></div>
+    </div>
+    <div class="grow"></div>
+    <div class="actions">
+      <button class="link" type="button" id="waDirect">أفضّل الإرسال من واتساب مباشرة</button>
+      <button class="btn main" type="button" id="recNext" data-go="4" disabled>التالي</button>
+    </div>
+  </section>
 
-        <div class="stage" id="stage1">
-          <div class="stage-title"><b>١</b>سجّل ما في نفسك</div>
-          <div class="mic-zone">
-            <button class="mic" id="micBtn" type="button" aria-label="ابدأ التسجيل">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></svg>
-            </button>
-            <div class="timer" id="timer">00:00</div>
-            <div class="mic-label" id="micLabel">اضغط الميكروفون وابدأ الكلام</div>
-            <div class="mic-tip">حتى خمس دقائق. لمن الكلام؟ وماذا تشعر؟ وما الذي تريد أن يصل؟</div>
-          </div>
-          <div class="review hidden" id="review">
-            <audio id="player" controls></audio>
-            <div class="row"><button class="btn ghost" id="redo" type="button">↻ أعد التسجيل</button></div>
-          </div>
-          <div class="msg hidden" id="micErr"></div>
-        </div>
-
-        <div class="stage locked" id="stage2">
-          <div class="stage-title"><b>٢</b>ماذا تريد أن يصلك؟</div>
-          <div class="kinds">
-            <label class="kind" style="--c:var(--teal);--w:var(--teal-w)">
-              <input type="radio" name="kind" value="مقال وصورة" checked>
-              <span class="box"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><span><b>مقال وصورة</b><small>الأكمل، والأكثر طلباً</small></span></span>
-              <span class="pick">✓</span>
-            </label>
-            <label class="kind" style="--c:var(--sand);--w:var(--sand-w)">
-              <input type="radio" name="kind" value="مقال">
-              <span class="box"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg></span><span><b>مقال</b><small>كلامك نصاً أدبياً</small></span></span>
-              <span class="pick">✓</span>
-            </label>
-            <label class="kind" style="--c:var(--sky);--w:var(--sky-w)">
-              <input type="radio" name="kind" value="صورة باقتباس">
-              <span class="box"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span><span><b>صورة</b><small>أجمل عبارة من كلامك</small></span></span>
-              <span class="pick">✓</span>
-            </label>
-          </div>
-          <div class="field">
-            <label for="name">اسمك</label>
-            <input id="name" type="text" autocomplete="given-name" placeholder="الاسم الذي أناديك به">
-          </div>
-          <details class="more">
-            <summary>خيارات إضافية (اختيارية)</summary>
-            <div class="field">
-              <label for="pub">باسم من يكون النص؟</label>
-              <select id="pub">
-                <option>باسمي أنا، وأنشره بنفسي</option>
-                <option>بلا اسم، يبقى لي وحدي</option>
-                <option>يمكنك نشره نموذجاً لأعمالك دون ذكر اسمي</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="note">ملاحظة</label>
-              <textarea id="note" rows="3" placeholder="لمن الرسالة؟ مناسبة معينة؟ موعد تحتاجه فيه؟"></textarea>
-            </div>
-          </details>
-        </div>
-
-        <div class="stage locked send" id="stage3">
-          <div class="stage-title" style="justify-content:center"><b>٣</b>أرسلها إليّ</div>
-          <button class="btn wa" id="sendBtn" type="button" disabled>
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-            أرسلها عبر واتساب
-          </button>
-          <p class="note" id="sendNote">سجّل رسالتك أولاً، وسيعمل هذا الزر.</p>
-          <div class="msg hidden" id="fallbackMsg"></div>
-        </div>
-
-        <p class="alt">تفضّل الطريقة المعتادة؟ <a href="#" id="waDirect">أرسل رسالتك الصوتية من واتساب مباشرة</a></p>
+  <!-- 4: البيانات -->
+  <section class="screen" data-s="4">
+    <h2 class="q">لمسات أخيرة</h2>
+    <p class="hint">حتى أعرف كيف أناديك، وكيف تحب أن يكون النص.</p>
+    <div class="field">
+      <label for="name">اسمك</label>
+      <input id="name" type="text" autocomplete="given-name" placeholder="الاسم الذي أناديك به">
+      <div class="err hidden" id="nameErr">اكتب اسمك من فضلك، ولو الاسم الأول.</div>
+    </div>
+    <div class="field">
+      <span class="lbl">باسم من يكون النص؟</span>
+      <div class="seg" id="pubs">
+        <button class="opt" type="button" data-v="باسمي أنا، وأنشره بنفسي" style="--c:var(--teal);--w:var(--teal-w)" aria-pressed="true"><span><b>باسمي أنا، وأنشره بنفسي</b></span><span class="tick">✓</span></button>
+        <button class="opt" type="button" data-v="بلا اسم، يبقى لي وحدي" style="--c:var(--teal);--w:var(--teal-w)" aria-pressed="false"><span><b>بلا اسم، يبقى لي وحدي</b></span><span class="tick">✓</span></button>
+        <button class="opt" type="button" data-v="يمكنك نشره نموذجاً لأعمالك دون اسمي" style="--c:var(--teal);--w:var(--teal-w)" aria-pressed="false"><span><b>يمكنك نشره نموذجاً لأعمالك دون اسمي</b></span><span class="tick">✓</span></button>
       </div>
     </div>
-  </div>
-</section>
+    <div class="field">
+      <label for="note">ملاحظة (اختيارية)</label>
+      <textarea id="note" rows="3" placeholder="موعد تحتاج فيه النص؟ تفصيل تريدني أن أعرفه؟"></textarea>
+    </div>
+    <div class="grow"></div>
+    <div class="actions"><span></span><button class="btn main" type="button" id="detailsNext">راجع طلبك</button></div>
+  </section>
 
-<!-- كيف تعمل -->
-<section class="band tint" id="how">
-  <div class="wrap">
-    <h2 class="center">كيف تعمل الخدمة؟</h2>
-    <p class="sub">رحلة قصيرة من صوتك إلى نص تفخر به.</p>
-    <ol class="how">
-      <li class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg></div><h3>تتكلّم</h3><p>تسجّل ما في نفسك بلهجتك وكلماتك.</p></li>
-      <li class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><rect x="2" y="15" width="5" height="6" rx="2"/><rect x="17" y="15" width="5" height="6" rx="2"/></svg></div><h3>أُصغي</h3><p>أسمع رسالتك جيداً، وأسألك إن احتجت إلى توضيح.</p></li>
-      <li class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-6 1-11 5-13 12l-2 4 4-2c7-2 11-7 12-13z"/><path d="M14 10l-7 7"/></svg></div><h3>أكتب</h3><p>أصوغ كلامك نصاً فصيحاً يحفظ صوتك وشعورك.</p></li>
-      <li class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7M12 7c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></div><h3>تستلم</h3><p>يصلك النص في ملف أنيق، ومعه الصورة إن طلبتها.</p></li>
+  <!-- 5: المراجعة -->
+  <section class="screen" data-s="5">
+    <h2 class="q">راجع طلبك</h2>
+    <p class="hint">كل شيء جاهز. تأكد من البيانات، ثم أرسلها إليّ.</p>
+    <div class="sum" id="sum"></div>
+    <div class="perks">
+      <div>🎁 <b>الفقرة الأولى مجاناً</b>، تقرأها ثم تقرر.</div>
+      <div>💳 <b>الدفع بالتحويل البنكي</b> بعد الاتفاق على السعر، ويصلك العمل كاملاً بعد وصول المبلغ.</div>
+    </div>
+    <div class="send-wrap">
+      <button class="btn wa" type="button" id="sendBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+        أرسلها عبر واتساب
+      </button>
+      <p class="minor">سيفتح واتساب ومعه تسجيلك وبيانات طلبك.</p>
+    </div>
+  </section>
+
+  <!-- 6: الختام -->
+  <section class="screen done" data-s="6">
+    <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <h2 class="q" id="thanks">شكراً لك</h2>
+    <div class="msg hidden" id="fallbackMsg"></div>
+    <p class="hint" style="margin-top:14px">ما الذي سيحدث الآن؟</p>
+    <ol class="next">
+      <li>أستمع إلى رسالتك بعناية.</li>
+      <li>أرسل إليك الفقرة الأولى مجاناً عبر واتساب.</li>
+      <li>إن أعجبتك، نتفق على السعر والموعد، ويصلك النص كاملاً.</li>
     </ol>
-  </div>
-</section>
-
-<!-- الباقات -->
-<section class="band" id="packages">
-  <div class="wrap">
-    <h2 class="center">الباقات</h2>
-    <p class="sub">بعد سماع رسالتك أخبرك بالسعر والموعد، ولا تدفع شيئاً قبل أن نتفق.</p>
-    <div class="pk">
-      <div class="card" style="--c:var(--sky);--w:var(--sky-w)">
-        <span class="tag">صورة</span>
-        <h3>عبارة في صورة</h3>
-        <ul><li>أختار من كلامك أجمل عبارة</li><li>أصممها في صورة أنيقة</li><li>جاهزة للمشاركة</li></ul>
-        <a class="btn ghost" href="#order" data-kind="صورة باقتباس">اطلبها</a>
-      </div>
-      <div class="card best" style="--c:var(--teal);--w:var(--teal-w)">
-        <span class="ribbon">الأكثر طلباً</span>
-        <span class="tag">الأكمل</span>
-        <h3>مقال وصورة</h3>
-        <ul><li>المقال كاملاً</li><li>صورة تحمل أجمل عباراته</li><li>تعديل واحد بعد التسليم</li></ul>
-        <a class="btn main" href="#order" data-kind="مقال وصورة">اطلبها</a>
-      </div>
-      <div class="card" style="--c:var(--sand);--w:var(--sand-w)">
-        <span class="tag">مقال</span>
-        <h3>مقال يشبهك</h3>
-        <ul><li>صياغة أدبية لكلامك</li><li>ملف PDF مرتب</li><li>تعديل واحد بعد التسليم</li></ul>
-        <a class="btn ghost" href="#order" data-kind="مقال">اطلبه</a>
-      </div>
-    </div>
-    <div class="offer">
-      <div class="card"><span class="emo">🎁</span><p><b>جرّبني أولاً:</b> أرسل رسالتك، وتصلك الفقرة الأولى مجاناً، ثم تقرر.</p></div>
-      <div class="card"><span class="emo">💳</span><p><b>الدفع:</b> بالتحويل البنكي بعد الاتفاق على السعر، ويصلك العمل كاملاً بعد وصول المبلغ.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- المناسبات -->
-<section class="band sand">
-  <div class="wrap">
-    <h2 class="center">لكل مناسبة كلمة</h2>
-    <p class="sub">اختر مناسبتك، وابدأ التسجيل مباشرة.</p>
-    <div class="occ" id="occ">
-      <button type="button">رسالة إلى أمّ أو أب</button><button type="button">وداع زميل متقاعد</button><button type="button">تهنئة بتخرّج</button>
-      <button type="button">شكر لمعلّم</button><button type="button">اعتذار صادق</button><button type="button">رثاء عزيز</button>
-      <button type="button">حنين إلى مكان</button><button type="button">كلمة في زواج</button><button type="button">خاطرة تشغلك</button>
-    </div>
-  </div>
-</section>
-
-<!-- الخصوصية والتوثيق -->
-<section class="band">
-  <div class="wrap">
-    <h2 class="center">رسالتك في أمان</h2>
-    <p class="sub">ما تقوله لي يبقى بيننا.</p>
-    <div class="privacy">
-      <div class="card"><h3><i>🔒</i>لا نشر دون إذنك</h3><p>لا أنشر شيئاً من كلامك أو نصك إلا بموافقتك الصريحة.</p></div>
-      <div class="card"><h3><i>📜</i>النص لك</h3><p>تنشره باسمك، أو تحتفظ به لنفسك، والقرار قرارك.</p></div>
-      <div class="card"><h3><i>🗑️</i>حذف التسجيل</h3><p>أحذف رسالتك الصوتية بعد تسليم العمل إن طلبت ذلك.</p></div>
-    </div>
-    <div class="badge">
-      <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
-      <div>
-        <b>ممارس حر موثّق</b>
-        <span>مسجّل لدى وزارة الموارد البشرية والتنمية الاجتماعية في مهنة «الصياغة والمراجعة اللغوية».</span>
-        <small>رمز الوثيقة: FL-977448522</small>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- أسئلة -->
-<section class="band tint" id="faq">
-  <div class="wrap">
-    <h2 class="center">أسئلة قد تخطر لك</h2>
-    <p class="sub">وإن بقي سؤال، فاسألني في واتساب.</p>
-    <div class="faq">
-      <details><summary>هل يجب أن أتكلم بالفصحى؟</summary><p>أبداً. تكلّم بلهجتك وبعفويتك، ودوري أن أحوّل كلامك إلى فصحى جميلة.</p></details>
-      <details><summary>كم يستغرق العمل؟</summary><p>يختلف بحسب الطلب، وأخبرك بالموعد بعد سماع رسالتك. وإن كان عندك موعد محدد فاذكره في الملاحظة.</p></details>
-      <details><summary>ماذا لو لم يعجبني النص؟</summary><p>تصلك الفقرة الأولى مجاناً قبل أن تدفع، وفي الباقات المدفوعة تعديل واحد بعد التسليم.</p></details>
-      <details><summary>هل سيعرف أحد أنني من طلب النص؟</summary><p>لا. ما بيننا يبقى بيننا، ولا أنشر شيئاً إلا بإذنك الصريح.</p></details>
-      <details><summary>التسجيل لا يعمل عندي، ماذا أفعل؟</summary><p>اسمح للمتصفح باستخدام الميكروفون، أو أرسل رسالتك الصوتية من واتساب مباشرة عبر الرابط أسفل بطاقة التسجيل.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- كتاباتي -->
-<section class="band writings">
-  <div class="wrap">
-    <span class="hand">من كتاباتي</span>
-    <p class="sub">اقرأ بعض مقالاتي لتعرف أسلوبي قبل أن ترسل لي.</p>
-    <a class="btn ghost" href="https://x.com/gmdi22" target="_blank" rel="noopener">مقالاتي على منصة X</a>
-  </div>
-</section>
+    <div><button class="btn ghost" type="button" id="restart">طلب جديد</button></div>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p>أحمد بن سالم · <a href="https://ahmedchoices.com">اختيارات أحمد</a></p>
-  </div>
-</footer>
+<!-- الدرج الجانبي: عن الكاتب -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="عن الكاتب">
+  <div class="dr-head"><b>عن الكاتب</b><button class="x" type="button" id="closeDr" aria-label="إغلاق">×</button></div>
+  <div class="dr-body">
+    <div class="profile">
+      <div class="big">أ</div>
+      <h2>أحمد بن سالم</h2>
+      <div class="role">كاتب، يصوغ ما يعجز عنه الكلام</div>
+      <div class="roles"><span>كاتب</span><span>معلّم</span><span>مرشد سياحي</span><span>راصد للأفلاك</span></div>
+    </div>
+    <p class="bio">معلّم ومرشد سياحي وراصد للأفلاك، والكتابة رفيقته في ذلك كله. تلقى مقالاته صدى لدى قرّائه، حتى صار أصدقاؤه يرسلون إليه رسائل صوتية عمّا يختلج في نفوسهم ولا يجدون له عبارة، فوُلدت هذه الخدمة.</p>
+    <p class="bio">درّب معلّمي اللغة العربية في موريشيوس وسريلانكا على طرائق تعليمها لغةً ثانية.</p>
+    <div class="badge">
+      <div class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+      <div><b>ممارس حر موثّق</b><small>مسجّل لدى وزارة الموارد البشرية والتنمية الاجتماعية في مهنة «الصياغة والمراجعة اللغوية» · رمز الوثيقة FL-977448522</small></div>
+    </div>
+    <div class="dr-links">
+      <a class="btn ghost" href="https://x.com/gmdi22" target="_blank" rel="noopener">اقرأ مقالاتي على منصة X</a>
+      <a class="btn ghost" href="https://ahmedchoices.com">موقعي الرئيسي: اختيارات أحمد</a>
+    </div>
 
-<div class="dock" id="dock"><a class="btn main" href="#order">🎙️ سجّل رسالتك الآن</a></div>
+    <h3>عن الخدمة</h3>
+    <div class="acc">
+      <details><summary>الباقات</summary><ul><li><b>مقال وصورة:</b> المقال كاملاً، وصورة بأجمل عباراته، وتعديل واحد.</li><li><b>مقال:</b> صياغة أدبية في ملف PDF مرتب، وتعديل واحد.</li><li><b>عبارة في صورة:</b> أجمل عبارة من كلامك في تصميم أنيق.</li></ul><p>أخبرك بالسعر بعد سماع رسالتك.</p></details>
+      <details><summary>الدفع</summary><p>بالتحويل البنكي بعد الاتفاق على السعر، ويصلك العمل كاملاً بعد وصول المبلغ. والفقرة الأولى مجاناً قبل أي دفع.</p></details>
+      <details><summary>الخصوصية</summary><ul><li>لا أنشر شيئاً من كلامك أو نصك إلا بموافقتك الصريحة.</li><li>النص لك: تنشره باسمك أو تحتفظ به لنفسك.</li><li>أحذف رسالتك الصوتية بعد التسليم إن طلبت ذلك.</li></ul></details>
+      <details><summary>هل يجب أن أتكلم بالفصحى؟</summary><p>أبداً. تكلّم بلهجتك، ودوري أن أحوّل كلامك إلى فصحى جميلة.</p></details>
+      <details><summary>كم يستغرق العمل؟</summary><p>يختلف بحسب الطلب، وأخبرك بالموعد بعد سماع رسالتك. وإن كان عندك موعد محدد فاذكره في الملاحظة.</p></details>
+      <details><summary>التسجيل لا يعمل عندي</summary><p>اسمح للمتصفح باستخدام الميكروفون، أو اختر «أفضّل الإرسال من واتساب مباشرة» في خطوة التسجيل.</p></details>
+    </div>
+  </div>
+</aside>
 
 <script>
 {
-var WHATSAPP = "966504611134"; // رقم واتساب بالصيغة الدولية بدون +
-var MAX_SECONDS = 300;         // أقصى مدة للتسجيل: خمس دقائق
+const WHATSAPP = "966504611134"; // رقم واتساب بالصيغة الدولية بدون +
+const MAX_SECONDS = 300;         // أقصى مدة للتسجيل: خمس دقائق
+const OCCASIONS = [
+  ['💌','رسالة إلى أمّ أو أب'],['🤝','وداع زميل متقاعد'],['🎓','تهنئة بتخرّج'],
+  ['📚','شكر لمعلّم'],['🕊️','اعتذار صادق'],['🤲','رثاء عزيز'],
+  ['🏡','حنين إلى مكان'],['💍','كلمة في زواج'],['💭','خاطرة تشغلني']
+];
 
-var $ = function(id){ return document.getElementById(id); };
-var micBtn=$('micBtn'), timerEl=$('timer'), micLabel=$('micLabel'), review=$('review'), player=$('player'),
-    redo=$('redo'), sendBtn=$('sendBtn'), sendNote=$('sendNote'), micErr=$('micErr'), fallbackMsg=$('fallbackMsg'),
-    stage2=$('stage2'), stage3=$('stage3'), bar=$('stepsBar').children;
+const $ = id => document.getElementById(id);
+const screens = [...document.querySelectorAll('.screen')];
+const state = { step:0, occasion:'', kind:'', pub:'باسمي أنا، وأنشره بنفسي', blob:null, ext:'webm', url:'' };
 
-var recorder=null, chunks=[], stream=null, tick=null, secs=0, audioBlob=null, ext='webm';
-
-function fmt(s){ var m=Math.floor(s/60), r=s%60; return (m<10?'0':'')+m+':'+(r<10?'0':'')+r; }
-function show(el,on){ el.classList.toggle('hidden',!on); }
-function setStep(n){
-  for (var i=0;i<bar.length;i++){
-    bar[i].classList.toggle('done', i<n-1);
-    bar[i].classList.toggle('active', i===n-1);
+function go(n){
+  const back = n < state.step;
+  state.step = n;
+  screens.forEach(s => {
+    const on = +s.dataset.s === n;
+    s.classList.toggle('active', on);
+    s.classList.toggle('rev', on && back);
+  });
+  const inFlow = n >= 1 && n <= 5;
+  $('progress').classList.toggle('hidden', !inFlow);
+  if (inFlow){
+    $('bar').style.width = (n/5*100) + '%';
+    $('count').textContent = 'الخطوة ' + '٠١٢٣٤٥'[n] + ' من ٥';
   }
-  stage2.classList.toggle('locked', n<2);
-  stage3.classList.toggle('locked', n<2);
+  if (n === 5) buildSummary();
+  window.scrollTo({top:0, behavior:'smooth'});
 }
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
+document.querySelectorAll('[data-skip]').forEach(b => b.addEventListener('click', () => { state.occasion=''; markChips(); go(+b.dataset.skip); }));
+$('backBtn').addEventListener('click', () => go(Math.max(0, state.step - 1)));
+$('home').addEventListener('click', () => go(0));
+
+$('chips').innerHTML = OCCASIONS.map(o => '<button class="chip" type="button" aria-pressed="false" data-v="'+o[1]+'"><span>'+o[0]+'</span>'+o[1]+'</button>').join('');
+function markChips(){ document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.v === state.occasion))); }
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  state.occasion = c.dataset.v; markChips(); setTimeout(() => go(2), 280);
+}));
+
+function single(groupId, key, onPick){
+  const btns = document.querySelectorAll('#'+groupId+' .opt');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    state[key] = b.dataset.v;
+    if (onPick) onPick();
+  }));
+}
+single('kinds', 'kind', () => { $('kindNext').disabled = false; setTimeout(() => go(3), 320); });
+single('pubs', 'pub');
+
+let recorder=null, chunks=[], stream=null, tick=null, secs=0;
+const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+const show = (el,on) => el.classList.toggle('hidden', !on);
 
 function pickType(){
-  var types=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
+  const types=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
   if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
-  for (var i=0;i<types.length;i++){ if (MediaRecorder.isTypeSupported(types[i])) return types[i]; }
-  return '';
+  return types.find(t => MediaRecorder.isTypeSupported(t)) || '';
 }
-
 function startRec(){
-  show(micErr,false); show(fallbackMsg,false);
+  show($('micErr'), false);
   if (!navigator.mediaDevices || !window.MediaRecorder){
-    micErr.textContent='متصفحك لا يدعم التسجيل من الصفحة. أرسل رسالتك الصوتية من واتساب مباشرة عبر الرابط في الأسفل.';
-    show(micErr,true); return;
+    $('micErr').textContent = 'متصفحك لا يدعم التسجيل من الصفحة. اضغط «أفضّل الإرسال من واتساب مباشرة» في الأسفل.';
+    show($('micErr'), true); return;
   }
-  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
-    stream=s; chunks=[];
-    var type=pickType();
+  navigator.mediaDevices.getUserMedia({audio:true}).then(s => {
+    stream = s; chunks = [];
+    const type = pickType();
     recorder = type ? new MediaRecorder(s,{mimeType:type}) : new MediaRecorder(s);
-    var mt = recorder.mimeType || type || 'audio/webm';
-    ext = mt.indexOf('mp4')>-1 ? 'm4a' : (mt.indexOf('ogg')>-1 ? 'ogg' : 'webm');
-    recorder.ondataavailable=function(e){ if (e.data && e.data.size) chunks.push(e.data); };
-    recorder.onstop=function(){
-      audioBlob=new Blob(chunks,{type:mt.split(';')[0]});
-      player.src=URL.createObjectURL(audioBlob);
-      show(review,true);
-      sendBtn.disabled=false;
-      sendNote.textContent='اضغط الزر، ثم اختر واتساب.';
-      setStep(2);
-      stream.getTracks().forEach(function(t){ t.stop(); });
-      setTimeout(function(){ stage2.scrollIntoView({behavior:'smooth',block:'start'}); },250);
+    const mt = recorder.mimeType || type || 'audio/webm';
+    state.ext = mt.includes('mp4') ? 'm4a' : (mt.includes('ogg') ? 'ogg' : 'webm');
+    recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    recorder.onstop = () => {
+      state.blob = new Blob(chunks,{type:mt.split(';')[0]});
+      state.url = URL.createObjectURL(state.blob);
+      $('player').src = state.url;
+      show($('review'), true); show($('prompts'), false);
+      $('recNext').disabled = false;
+      stream.getTracks().forEach(t => t.stop());
     };
     recorder.start();
-    secs=0; timerEl.textContent=fmt(0);
-    micBtn.classList.add('on'); micBtn.setAttribute('aria-label','أوقف التسجيل');
-    micLabel.textContent='أسمعك… اضغط للإيقاف';
-    tick=setInterval(function(){ secs++; timerEl.textContent=fmt(secs); if (secs>=MAX_SECONDS) stopRec(); },1000);
-  }).catch(function(){
-    micErr.textContent='لم أتمكن من الوصول إلى الميكروفون. اسمح للصفحة باستخدامه من إعدادات المتصفح، أو أرسل رسالتك من واتساب مباشرة.';
-    show(micErr,true);
+    secs = 0; $('timer').textContent = fmt(0);
+    $('micBtn').classList.add('on'); $('micBtn').setAttribute('aria-label','أوقف التسجيل');
+    $('micLabel').textContent = 'أسمعك… اضغط للإيقاف';
+    tick = setInterval(() => { secs++; $('timer').textContent = fmt(secs); if (secs >= MAX_SECONDS) stopRec(); }, 1000);
+  }).catch(() => {
+    $('micErr').textContent = 'لم أتمكن من الوصول إلى الميكروفون. اسمح للصفحة باستخدامه من إعدادات المتصفح، أو أرسل من واتساب مباشرة.';
+    show($('micErr'), true);
   });
 }
-
 function stopRec(){
   clearInterval(tick);
-  if (recorder && recorder.state!=='inactive') recorder.stop();
-  micBtn.classList.remove('on'); micBtn.setAttribute('aria-label','ابدأ التسجيل');
-  micLabel.textContent='تم التسجيل ✓';
+  if (recorder && recorder.state !== 'inactive') recorder.stop();
+  $('micBtn').classList.remove('on'); $('micBtn').setAttribute('aria-label','ابدأ التسجيل');
+  $('micLabel').textContent = 'تم التسجيل ✓ استمع إليه ثم اضغط «التالي»';
 }
+$('micBtn').addEventListener('click', () => (recorder && recorder.state === 'recording') ? stopRec() : startRec());
+function resetRec(){
+  state.blob = null; state.url=''; $('player').removeAttribute('src');
+  show($('review'), false); show($('prompts'), true);
+  $('recNext').disabled = true; $('timer').textContent = '00:00';
+  $('micLabel').textContent = 'اضغط الميكروفون وابدأ الكلام';
+}
+$('redo').addEventListener('click', resetRec);
 
-micBtn.addEventListener('click',function(){ if (recorder && recorder.state==='recording') stopRec(); else startRec(); });
-
-redo.addEventListener('click',function(){
-  audioBlob=null; player.removeAttribute('src'); show(review,false);
-  sendBtn.disabled=true; timerEl.textContent='00:00';
-  micLabel.textContent='اضغط الميكروفون وابدأ الكلام';
-  sendNote.textContent='سجّل رسالتك أولاً، وسيعمل هذا الزر.';
-  setStep(1);
+$('detailsNext').addEventListener('click', () => {
+  if (!$('name').value.trim()){ show($('nameErr'), true); $('name').focus(); return; }
+  show($('nameErr'), false); go(5);
 });
+$('name').addEventListener('input', () => show($('nameErr'), false));
+$('name').addEventListener('keydown', e => { if (e.key === 'Enter') $('detailsNext').click(); });
 
-function summary(){
-  var name=$('name').value.trim() || 'بدون اسم';
-  var kind=(document.querySelector('input[name=kind]:checked')||{}).value || '';
-  var pub=$('pub').value, note=$('note').value.trim();
-  var t='السلام عليكم أستاذ أحمد،\nطلب جديد من صفحة «قل ما في نفسك»:\n'
-      +'• الاسم: '+name+'\n• المطلوب: '+kind+'\n• النشر: '+pub;
-  if (note) t+='\n• ملاحظة: '+note;
+function esc(t){ return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function buildSummary(){
+  const rows = [
+    ['المناسبة', state.occasion || 'لم تُحدَّد', 1],
+    ['المطلوب', state.kind, 2],
+    ['الاسم', $('name').value.trim(), 4],
+    ['النشر', state.pub, 4]
+  ];
+  const note = $('note').value.trim();
+  if (note) rows.push(['ملاحظة', note, 4]);
+  $('sum').innerHTML = rows.map(r =>
+    '<div class="r"><span class="k">'+r[0]+'</span><span class="v">'+esc(r[1])+'</span><button class="ed" type="button" data-to="'+r[2]+'">تعديل</button></div>'
+  ).join('') + '<div class="r"><span class="k">التسجيل</span><span class="v">'+(state.url ? '<audio controls src="'+state.url+'"></audio>' : '—')+'</span><button class="ed" type="button" data-to="3">تعديل</button></div>';
+  $('sum').querySelectorAll('.ed').forEach(b => b.addEventListener('click', () => go(+b.dataset.to)));
+}
+function summaryText(){
+  let t = 'السلام عليكم أستاذ أحمد،\nطلب جديد من صفحة «قل ما في نفسك»:\n'
+        + '• الاسم: ' + $('name').value.trim() + '\n'
+        + '• المناسبة: ' + (state.occasion || 'لم تُحدَّد') + '\n'
+        + '• المطلوب: ' + state.kind + '\n'
+        + '• النشر: ' + state.pub;
+  const note = $('note').value.trim();
+  if (note) t += '\n• ملاحظة: ' + note;
   return t;
 }
 
-sendBtn.addEventListener('click',function(){
-  if (!audioBlob) return;
-  setStep(3);
-  var text=summary();
-  var file=new File([audioBlob],'رسالة-صوتية.'+ext,{type:audioBlob.type});
+$('sendBtn').addEventListener('click', () => {
+  if (!state.blob) { go(3); return; }
+  const text = summaryText();
+  const file = new File([state.blob], 'رسالة-صوتية.' + state.ext, {type: state.blob.type});
+  $('thanks').textContent = 'شكراً لك يا ' + $('name').value.trim();
   if (navigator.canShare && navigator.canShare({files:[file]})){
-    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function(){});
-    navigator.share({files:[file],text:text}).then(function(){
-      fallbackMsg.innerHTML='شكراً لك! وصلتني رسالتك بإذن الله. إن لم تظهر بيانات طلبك مع التسجيل في واتساب، فقد نسختها لك: <b>الصقها في المحادثة.</b>';
-      show(fallbackMsg,true);
-    }).catch(function(){});
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+    navigator.share({files:[file], text:text}).then(() => {
+      $('fallbackMsg').innerHTML = 'إن لم تظهر بيانات طلبك مع التسجيل في واتساب، فقد نسختها لك: <b>الصقها في المحادثة.</b>';
+      show($('fallbackMsg'), true); go(6);
+    }).catch(() => {});
     return;
   }
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(audioBlob); a.download=file.name;
+  const a = document.createElement('a');
+  a.href = state.url; a.download = file.name;
   document.body.appendChild(a); a.click(); a.remove();
-  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text+'\n(التسجيل مرفق)'),'_blank');
-  fallbackMsg.innerHTML='نُزِّل تسجيلك على جهازك باسم «'+file.name+'»، وفُتحت محادثة واتساب وفيها بيانات طلبك. <b>أرفق ملف التسجيل في المحادثة ثم أرسل.</b>';
-  show(fallbackMsg,true);
+  window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text + '\n(التسجيل مرفق)'), '_blank');
+  $('fallbackMsg').innerHTML = 'نُزِّل تسجيلك على جهازك باسم «' + esc(file.name) + '»، وفُتحت محادثة واتساب وفيها بيانات طلبك. <b>أرفق ملف التسجيل في المحادثة ثم اضغط إرسال.</b>';
+  show($('fallbackMsg'), true); go(6);
 });
 
-$('waDirect').addEventListener('click',function(e){
-  e.preventDefault();
-  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('السلام عليكم أستاذ أحمد، أريد خدمة «قل ما في نفسك»، وسأرسل لك رسالتي الصوتية الآن.'),'_blank');
+$('waDirect').addEventListener('click', () => {
+  const msg = 'السلام عليكم أستاذ أحمد، أريد خدمة «قل ما في نفسك»'
+    + (state.kind ? ' (' + state.kind + ')' : '')
+    + (state.occasion ? '، والمناسبة: ' + state.occasion : '')
+    + '. سأرسل لك رسالتي الصوتية الآن.';
+  window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
 });
 
-// أزرار الباقات تختار نوع الطلب
-document.querySelectorAll('[data-kind]').forEach(function(b){
-  b.addEventListener('click',function(){
-    var r=document.querySelector('input[name=kind][value="'+b.dataset.kind+'"]');
-    if (r) r.checked=true;
-  });
+$('restart').addEventListener('click', () => {
+  state.occasion=''; state.kind=''; markChips();
+  document.querySelectorAll('#kinds .opt').forEach(b => b.setAttribute('aria-pressed','false'));
+  $('kindNext').disabled = true; resetRec(); $('note').value=''; show($('fallbackMsg'), false);
+  go(0);
 });
 
-// المناسبات تملأ الملاحظة وتنقل إلى التسجيل
-document.querySelectorAll('#occ button').forEach(function(b){
-  b.addEventListener('click',function(){
-    $('note').value='المناسبة: '+b.textContent;
-    document.querySelector('details.more').open=true;
-    $('order').scrollIntoView({behavior:'smooth'});
-  });
-});
-
-// زر التسجيل الثابت في الجوال يظهر حين تبتعد بطاقة الطلب
-var dock=$('dock');
-if ('IntersectionObserver' in window){
-  var heroSeen=true, orderSeen=false;
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if (en.target.id==='order') orderSeen=en.isIntersecting; else heroSeen=en.isIntersecting;
-    });
-    dock.classList.toggle('show', !orderSeen && !heroSeen);
-  },{threshold:0.05});
-  io.observe($('order')); io.observe(document.querySelector('.hero'));
+const drawer = $('drawer'), scrim = $('scrim');
+let lastFocus = null;
+function openDr(){
+  lastFocus = document.activeElement;
+  drawer.classList.add('open'); scrim.classList.add('show');
+  drawer.setAttribute('aria-hidden','false'); $('aboutBtn').setAttribute('aria-expanded','true');
+  setTimeout(() => $('closeDr').focus(), 60);
 }
+function closeDr(){
+  drawer.classList.remove('open'); scrim.classList.remove('show');
+  drawer.setAttribute('aria-hidden','true'); $('aboutBtn').setAttribute('aria-expanded','false');
+  if (lastFocus) lastFocus.focus();
+}
+$('aboutBtn').addEventListener('click', openDr);
+document.querySelectorAll('[data-drawer]').forEach(b => b.addEventListener('click', openDr));
+$('closeDr').addEventListener('click', closeDr);
+scrim.addEventListener('click', closeDr);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) closeDr(); });
 }
 </script>
 </body>
