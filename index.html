@@ -332,6 +332,9 @@ button{font:inherit;color:inherit}
 .seg .opt small{display:block;font-size:15px;color:var(--soft);line-height:1.6;font-weight:400}
 #revSend{width:100%;max-width:440px;min-height:64px;font-size:21px}
 #revErr{color:var(--rec);font-size:16px;text-align:center;margin-top:8px}
+.price{font-style:normal;font-family:var(--body);font-size:16px;font-weight:700;color:var(--c);background:#fff;border:1.5px solid var(--c);border-radius:99px;padding:1px 10px;margin-inline-start:6px;white-space:nowrap;vertical-align:2px}
+.guarantee{background:var(--teal-w);border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.8;margin:0 0 12px}
+.nw{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -368,7 +371,7 @@ button{font:inherit;color:inherit}
       <span class="re-arr">‹</span>
     </button>
     <div class="trust">
-      <span><i>✓</i>الفقرة الأولى مجاناً</span>
+      <span><i>✓</i>رضاك مضمون</span>
       <span><i>✓</i>كلامك يبقى بيننا</span>
       <span><i>✓</i>ممارس حر موثّق</span>
     </div>
@@ -395,22 +398,22 @@ button{font:inherit;color:inherit}
   <!-- 2: نوع الطلب -->
   <section class="screen" data-s="2">
     <h2 class="q">ماذا تريد أن يصلك؟</h2>
-    <p class="hint">بعد سماع رسالتك أخبرك بالسعر، ولا تدفع شيئاً قبل أن نتفق.</p>
+    <p class="hint">أسعار يسيرة وواضحة، تدفعها بعد أن أسمع رسالتك وأؤكد لك الموعد.</p>
     <div class="options" id="kinds">
       <button class="opt" type="button" data-v="مقال وصورة" style="--c:var(--teal);--w:var(--teal-w)" aria-pressed="false">
         <span class="tag">الأكثر طلباً</span>
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
-        <span class="txt"><b>مقال وصورة</b><small>المقال كاملاً، وصورة تحمل أجمل عباراته، وتعديل واحد بعد التسليم</small></span>
+        <span class="txt"><b>مقال وصورة <em class="price">٢٩ ريالاً</em></b><small>المقال كاملاً، وصورة تحمل أجمل عباراته، وتعديل مجاني بعد التسليم</small></span>
         <span class="tick">✓</span>
       </button>
       <button class="opt" type="button" data-v="مقال" style="--c:var(--sand);--w:var(--sand-w)" aria-pressed="false">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg></span>
-        <span class="txt"><b>مقال</b><small>صياغة أدبية لكلامك في ملف PDF مرتب، وتعديل واحد بعد التسليم</small></span>
+        <span class="txt"><b>مقال <em class="price">١٩ ريالاً</em></b><small>صياغة أدبية لكلامك في ملف PDF مرتب، وتعديل مجاني بعد التسليم</small></span>
         <span class="tick">✓</span>
       </button>
       <button class="opt" type="button" data-v="عبارة في صورة" style="--c:var(--sky);--w:var(--sky-w)" aria-pressed="false">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>
-        <span class="txt"><b>عبارة في صورة</b><small>أختار من كلامك أجمل عبارة، وأصممها صورة جاهزة للمشاركة</small></span>
+        <span class="txt"><b>عبارة في صورة <em class="price">٩ ريالات</em></b><small>أختار من كلامك أجمل عبارة، وأصممها صورة جاهزة للمشاركة</small></span>
         <span class="tick">✓</span>
       </button>
     </div>
@@ -492,13 +495,14 @@ button{font:inherit;color:inherit}
     </div>
     <div class="pay" id="payBox">
       <div class="pay-h"><span>💳</span><b>هذه خدمة مدفوعة</b></div>
-      <p>الكتابة عمل يُقدَّر بقدره؛ لذا تُقدَّم الخدمة <b>بمقابل مالي</b> يُحدَّد بحسب نوع طلبك وطوله.</p>
+      <p>الكتابة عمل يُقدَّر بقدره؛ لذا تُقدَّم الخدمة <b>بمقابل يسير</b>: <span id="priceNow">٩ أو ١٩ أو ٢٩ ريالاً بحسب طلبك</span>.</p>
       <ol class="pay-steps">
-        <li><b>مجاناً:</b> أستمع إلى رسالتك، وأرسل لك الفقرة الأولى مع <b>السعر والموعد</b>.</li>
-        <li><b>إن رضيت:</b> تحوّل المبلغ تحويلاً بنكياً.</li>
-        <li><b>بعد وصول المبلغ:</b> يصلك العمل كاملاً.</li>
+        <li><b>أستمع إلى رسالتك،</b> وأؤكد لك الطلب والموعد.</li>
+        <li><b>تدفع المبلغ</b> بالتحويل البنكي أو عبر <bdi class="nw">STC Pay</bdi>.</li>
+        <li><b>بعد وصول المبلغ</b> أكتب، ويصلك العمل كاملاً.</li>
       </ol>
-      <label class="agree"><input type="checkbox" id="agree"> <span>علمتُ أن الخدمة مدفوعة، وأن السعر يصلني قبل أي دفع.</span></label>
+      <div class="guarantee">🤝 <b>رضاك مضمون:</b> إن لم يرضك النص فلك تعديل مجاني، فإن بقي لا يرضيك أعدتُ إليك مبلغك.</div>
+      <label class="agree"><input type="checkbox" id="agree"> <span>علمتُ أن الخدمة مدفوعة، وأن الدفع يكون قبل الكتابة.</span></label>
     </div>
     <div id="vnMode">
     <div class="privacy-note"><span>🔒</span><p><b>لماذا واتساب؟ حفاظاً على خصوصيتك.</b> رسالتك الصوتية تصلني مباشرة في محادثة خاصة بيننا، مشفّرة من طرف إلى طرف، ولا تُحفظ على هذا الموقع ولا على أي سحابة.</p></div>
@@ -563,10 +567,11 @@ button{font:inherit;color:inherit}
       <div class="pay-h"><span>💳</span><b>هذه خدمة مدفوعة</b></div>
       <p>يُحدَّد السعر بحسب <b>حجم النص ونوع الخدمة</b>، ويصلك قبل أي دفع.</p>
       <ol class="pay-steps">
-        <li><b>ترسل النص:</b> أطّلع عليه، وأرسل لك السعر والموعد.</li>
-        <li><b>إن رضيت:</b> تحوّل المبلغ تحويلاً بنكياً.</li>
-        <li><b>بعد وصول المبلغ:</b> أبدأ، ويصلك نصك مراجَعاً.</li>
+        <li><b>ترسل النص:</b> أراجع لك صفحة منه <b>مجاناً</b> نموذجاً، وأرسل لك السعر والموعد.</li>
+        <li><b>إن رضيت:</b> تدفع المبلغ بالتحويل البنكي أو عبر <bdi class="nw">STC Pay</bdi>.</li>
+        <li><b>بعد وصول المبلغ:</b> أكمل، ويصلك نصك مراجَعاً.</li>
       </ol>
+      <div class="guarantee">🤝 <b>رضاك مضمون:</b> إن لم ترضك المراجعة فلك تعديل مجاني، فإن بقيت لا ترضيك أعدتُ إليك مبلغك.</div>
       <label class="agree"><input type="checkbox" id="agree2"> <span>علمتُ أن الخدمة مدفوعة، وأن السعر يصلني قبل أي دفع.</span></label>
     </div>
 
@@ -584,8 +589,8 @@ button{font:inherit;color:inherit}
         <p class="hint" style="margin-top:14px">ما الذي سيحدث الآن؟</p>
     <ol class="next" id="nextList">
       <li>أستمع إلى رسالتك بعناية.</li>
-      <li>أرسل إليك الفقرة الأولى مجاناً عبر واتساب.</li>
-      <li>إن أعجبتك، نتفق على السعر والموعد، ويصلك النص كاملاً.</li>
+      <li>أؤكد لك الطلب والموعد عبر واتساب.</li>
+      <li>بعد وصول المبلغ أكتب، ويصلك النص كاملاً.</li>
     </ol>
     <div><button class="btn ghost" type="button" id="restart">طلب جديد</button></div>
   </section>
@@ -623,9 +628,9 @@ button{font:inherit;color:inherit}
 
     <h3>عن الخدمة</h3>
     <div class="acc">
-      <details><summary>الباقات</summary><ul><li><b>مقال وصورة:</b> المقال كاملاً، وصورة بأجمل عباراته، وتعديل واحد.</li><li><b>مقال:</b> صياغة أدبية في ملف PDF مرتب، وتعديل واحد.</li><li><b>عبارة في صورة:</b> أجمل عبارة من كلامك في تصميم أنيق.</li></ul><p>أخبرك بالسعر بعد سماع رسالتك.</p></details>
+      <details><summary>الباقات</summary><ul><li><b>عبارة في صورة:</b> ٩ ريالات.</li><li><b>مقال:</b> ١٩ ريالاً، مع تعديل مجاني.</li><li><b>مقال وصورة:</b> ٢٩ ريالاً، مع تعديل مجاني.</li></ul><p>أما المراجعة اللغوية فسعرها بحسب حجم النص.</p></details>
       <details><summary>المراجعة اللغوية</summary><p>أراجع الكتب والرسائل الجامعية والبحوث والخطابات والمحتوى: تدقيقاً لغوياً للإملاء والنحو والترقيم، أو تدقيقاً مع تحرير الأسلوب. ويُحدَّد السعر بحسب حجم النص.</p></details>
-      <details><summary>الدفع</summary><p>بالتحويل البنكي بعد الاتفاق على السعر، ويصلك العمل كاملاً بعد وصول المبلغ. والفقرة الأولى مجاناً قبل أي دفع.</p></details>
+      <details><summary>الدفع والضمان</summary><p>تدفع المبلغ كاملاً قبل الكتابة، بالتحويل البنكي أو عبر <bdi class="nw">STC Pay</bdi>. ورضاك مضمون: إن لم يرضك النص فلك تعديل مجاني، فإن بقي لا يرضيك أعدتُ إليك مبلغك. وفي المراجعة اللغوية أراجع لك صفحة نموذجية مجاناً قبل الدفع.</p><p>وأعتذر عن قبول طلبات جديدة ممن لم يلتزم بالدفع.</p></details>
       <details><summary>الخصوصية</summary><ul><li>رسالتك الصوتية تصلني عبر واتساب في محادثة خاصة مشفّرة، ولا تُحفظ على الموقع ولا على أي سحابة.</li><li>لا أنشر شيئاً من كلامك أو نصك إلا بموافقتك الصريحة.</li><li>النص لك: تنشره باسمك أو تحتفظ به لنفسك.</li><li>أحذف رسالتك الصوتية بعد التسليم إن طلبت ذلك.</li></ul></details>
       <details><summary>هل يجب أن أتكلم بالفصحى؟</summary><p>أبداً. تكلّم بلهجتك، ودوري أن أحوّل كلامك إلى فصحى جميلة.</p></details>
       <details><summary>كم يستغرق العمل؟</summary><p>يختلف بحسب الطلب، وأخبرك بالموعد بعد سماع رسالتك. وإن كان عندك موعد محدد فاذكره في الملاحظة.</p></details>
@@ -652,6 +657,7 @@ const OCCASIONS = [
   ['💭','خاطرة تشغلني']
 ];
 const OTHER = 'شيء آخر';
+const PRICES = { 'مقال وصورة':'٢٩ ريالاً', 'مقال':'١٩ ريالاً', 'صورة باقتباس':'٩ ريالات' };
 // خانة الشخص المقصود: [العنوان، المثال] لكل مناسبة تخص شخصاً أو مكاناً
 const WHO = {
   'رسالة إلى أمّ أو أب': ['اسم أمك أو أبيك، أو كيف تناديه','مثلاً: أمي الغالية، أبو محمد'],
@@ -746,6 +752,7 @@ function go(n){
     $('count').textContent = 'الخطوة ' + AR[pos] + ' من ' + AR[total];
   }
   if (n === 4) setupWho();
+  if (n === 5 && PRICES[state.kind]) $('priceNow').textContent = 'سعر طلبك ' + PRICES[state.kind];
   if (n === 3 || n === 5) renderQuestions();
   if (n === 5) buildSend();
   window.scrollTo({top:0, behavior:'smooth'});
@@ -901,11 +908,11 @@ function details(){
         + ($('sign').value.trim() ? '• التوقيع على النص: ' + $('sign').value.trim() + '\n' : '')
         + '• المناسبة: ' + (occLabel() || 'لم تُحدَّد') + '\n'
         + ($('who').value.trim() ? '• ' + whoTitle() + ': ' + $('who').value.trim() + '\n' : '')
-        + '• المطلوب: ' + (state.kind || 'لم يُحدَّد') + '\n'
+        + '• المطلوب: ' + (state.kind || 'لم يُحدَّد') + (PRICES[state.kind] ? ' (' + PRICES[state.kind] + ')' : '') + '\n'
         + '• النشر: ' + state.pub;
   const note = $('note').value.trim();
   if (note) t += '\n• ملاحظة: ' + note;
-  return t + '\n• ✓ علمتُ أن الخدمة مدفوعة';
+  return t + '\n• ✓ علمتُ أن الخدمة مدفوعة، وأن الدفع قبل الكتابة';
 }
 const waLink = text => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
 
@@ -1040,7 +1047,7 @@ revSingle('#revLevels .opt', 'level', revUpdate);
 $('agree2').addEventListener('change', revUpdate);
 $('toReview').addEventListener('click', () => { go(7); revUpdate(); });
 const NEXT_VOICE = $('nextList').innerHTML;
-const NEXT_REV = '<li>أطّلع على نصك وأقدّر حجمه.</li><li>أرسل إليك السعر والموعد عبر واتساب.</li><li>بعد التحويل أبدأ، ويصلك نصك مراجَعاً.</li>';
+const NEXT_REV = '<li>أطّلع على نصك، وأراجع لك صفحة منه مجاناً.</li><li>أرسل إليك السعر والموعد عبر واتساب.</li><li>بعد التحويل أبدأ، ويصلك نصك مراجَعاً.</li>';
 $('revSend').addEventListener('click', e => {
   if ($('revSend').classList.contains('off')){ e.preventDefault(); return; }
   $('thanks').textContent = 'شكراً لك يا ' + $('revName').value.trim();
