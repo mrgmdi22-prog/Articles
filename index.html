@@ -336,6 +336,14 @@ button{font:inherit;color:inherit}
 .guarantee{background:var(--teal-w);border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.8;margin:0 0 12px}
 .nw{white-space:nowrap}
 .badge .doc-code{display:block;margin-top:6px;font-weight:600;color:var(--teal);white-space:nowrap;direction:rtl}
+.rev-other{width:100%;font:inherit;font-size:18px;padding:12px 16px;border:1.5px solid var(--sand);border-radius:14px;margin-top:10px;background:#fff}
+.rev-other:focus{outline:none;box-shadow:0 0 0 4px var(--sand-w)}
+.size-row{display:flex;gap:10px;align-items:stretch}
+.size-row input{flex:1;min-width:0;text-align:center;font-size:20px}
+.unit{display:flex;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:4px;gap:4px;flex:none}
+.unit button{border:0;background:transparent;border-radius:12px;padding:0 18px;font-size:18px;font-weight:600;color:var(--soft);cursor:pointer;min-height:44px}
+.unit button[aria-pressed=true]{background:var(--teal);color:#fff}
+.rev-need{background:var(--sand-w);color:var(--sand);border-radius:14px;padding:10px 14px;font-size:16px;font-weight:600;text-align:center;margin-top:10px}
 </style>
 </head>
 <body>
@@ -538,6 +546,7 @@ button{font:inherit;color:inherit}
         <button class="chip" type="button" aria-pressed="false" data-v="محتوى لموقع أو إعلان"><span>💻</span>محتوى لموقع أو إعلان</button>
         <button class="chip other" type="button" aria-pressed="false" data-v="نص آخر"><span>✏️</span>نص آخر</button>
       </div>
+      <input id="revOther" class="hidden rev-other" type="text" maxlength="60" placeholder="ما نوع نصك؟ مثلاً: سيرة ذاتية، أو قصة قصيرة">
     </div>
 
     <div class="field"><span class="lbl">ما الذي تحتاجه؟</span>
@@ -553,7 +562,14 @@ button{font:inherit;color:inherit}
     </div>
     <div class="field">
       <label for="revSize">حجم النص تقريباً <span class="opt-l">(اختياري)</span></label>
-      <input id="revSize" type="text" placeholder="مثلاً: ٤٠ صفحة، أو ١٢ ألف كلمة">
+      <div class="size-row">
+        <input id="revSize" type="text" inputmode="numeric" maxlength="7" placeholder="العدد">
+        <div class="unit" id="revUnit" role="group" aria-label="وحدة الحجم">
+          <button type="button" data-u="page" aria-pressed="true">صفحة</button>
+          <button type="button" data-u="word" aria-pressed="false">كلمة</button>
+        </div>
+      </div>
+      <div class="hint-s">يكفي التقدير، وأتحقق منه حين يصلني الملف.</div>
     </div>
     <div class="field">
       <label for="revDue">متى تحتاجه؟ <span class="opt-l">(اختياري)</span></label>
@@ -576,10 +592,10 @@ button{font:inherit;color:inherit}
       <label class="agree"><input type="checkbox" id="agree2"> <span>علمتُ أن الخدمة مدفوعة، وأن السعر يصلني قبل أي دفع.</span></label>
     </div>
 
-    <div class="err hidden" id="revErr"></div>
+    <div class="rev-need hidden" id="revErr"></div>
     <div class="send-wrap">
       <a class="btn wa off" id="revSend" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7c-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>أرسل طلبي عبر واتساب</a>
-      <p class="minor">ثم أرفق ملف نصك في المحادثة نفسها (Word أو PDF).</p>
+      <p class="minor">ثم أرفق ملف نصك في المحادثة نفسها، بصيغة <bdi>Word</bdi> أو <bdi>PDF</bdi>.</p>
     </div>
   </section>
 
@@ -1013,7 +1029,22 @@ $('waUp').addEventListener('click', finish);
 
 
 /* ===== المراجعة اللغوية ===== */
-const rev = { type:'', level:'تدقيق لغوي' };
+const rev = { type:'', level:'تدقيق لغوي', unit:'page' };
+const toWestern = t => String(t).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9]/g,'');
+const toArabic = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+function countText(n, unit){
+  const w = unit === 'word' ? ['كلمة','كلمتان','كلمات'] : ['صفحة','صفحتان','صفحات'];
+  if (n === 1) return w[0] + ' واحدة';
+  if (n === 2) return w[1];
+  const mod = n % 100;
+  if (mod >= 3 && mod <= 10) return toArabic(n) + ' ' + w[2];
+  return toArabic(n) + ' ' + w[0];
+}
+function sizeText(){
+  const n = parseInt(toWestern($('revSize').value), 10);
+  return n > 0 ? countText(n, rev.unit) : '';
+}
+function revTypeLabel(){ return rev.type === 'نص آخر' ? ($('revOther').value.trim() || 'نص آخر') : rev.type; }
 function revSingle(sel, key, onPick){
   const btns = document.querySelectorAll(sel);
   btns.forEach(b => b.addEventListener('click', () => {
@@ -1025,9 +1056,9 @@ function revMessage(){
   const v = id => $(id).value.trim();
   let t = 'السلام عليكم أستاذ أحمد،\nطلب مراجعة لغوية من صفحة «قل ما في نفسك»:\n'
         + '• الاسم: ' + v('revName') + '\n'
-        + '• نوع النص: ' + rev.type + '\n'
+        + '• نوع النص: ' + revTypeLabel() + '\n'
         + '• الخدمة: ' + rev.level;
-  if (v('revSize')) t += '\n• الحجم التقريبي: ' + v('revSize');
+  if (sizeText()) t += '\n• الحجم التقريبي: ' + sizeText();
   if (v('revDue'))  t += '\n• الموعد المطلوب: ' + v('revDue');
   if (v('revNote')) t += '\n• ملاحظة: ' + v('revNote');
   return t + '\n• ✓ علمتُ أن الخدمة مدفوعة\n\n📎 أرفق لك ملف النص الآن.';
@@ -1042,7 +1073,17 @@ function revUpdate(){
     $('revErr').textContent = miss + ' ليعمل الزر.'; show($('revErr'), true);
   }
 }
-revSingle('#revTypes .chip', 'type', revUpdate);
+revSingle('#revTypes .chip', 'type', () => {
+  const other = rev.type === 'نص آخر';
+  show($('revOther'), other); if (other) $('revOther').focus();
+  revUpdate();
+});
+document.querySelectorAll('#revUnit button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#revUnit button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  rev.unit = b.dataset.u; revUpdate();
+}));
+$('revSize').addEventListener('input', () => { const w = toWestern($('revSize').value); $('revSize').value = w ? toArabic(w) : ''; });
+$('revOther').addEventListener('input', revUpdate);
 revSingle('#revLevels .opt', 'level', revUpdate);
 ['revName','revSize','revDue','revNote'].forEach(id => $(id).addEventListener('input', revUpdate));
 $('agree2').addEventListener('change', revUpdate);
